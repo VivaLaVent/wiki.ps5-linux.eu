@@ -27,7 +27,7 @@ It is broken on the PS5 and can't be dismissed once it starts. Turn it off in yo
 
 ## Set the GPU memory
 
-For gaming, set `vram.txt` on the boot partition to 6 GB, `180000000` (a hexadecimal byte count), see [Edit vram.txt](/post-install/boot-options#edit-vramtxt). PS5 Bazzite Deck does this from v2.6.1. Why 6 GB, and when to choose less or raise `ttm.pages_limit`, is on [VRAM](/troubleshooting/gpu#vram).
+For gaming, set `vram.txt` on the boot partition to 6 GB, `180000000` (a hexadecimal byte count), see [Edit vram.txt](/post-install/boot-options#edit-vramtxt). PS5 Bazzite Deck sets its own memory setup instead (2 GB with a Game Mode VRAM budget, from v3.2), see [VRAM](/troubleshooting/gpu#vram). Why 6 GB, and when to choose less or raise `ttm.pages_limit`, is on [VRAM](/troubleshooting/gpu#vram).
 
 ## Gaming performance {#gaming-performance}
 
@@ -139,7 +139,11 @@ Check that it is active:
 swapon --show
 ```
 
-:::tip[Btrfs (for example PS5 Bazzite Deck)]
+:::tip[PS5 Bazzite Deck and other bootc images]
+PS5 Bazzite Deck creates a 10 GiB swap file itself from v3.2. On older versions and other bootc images, `/` is read-only: a file at `/swapfile` can't be kept or even removed after a restart. Use `/var/swapfile` in every command below instead (found by Delta).
+:::
+
+:::tip[Btrfs]
 Don't use `fallocate` on Btrfs. Create the file with Btrfs's own command instead, which sets up the file correctly for swap:
 
 ```bash

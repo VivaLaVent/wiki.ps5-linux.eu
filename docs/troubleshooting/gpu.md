@@ -25,7 +25,7 @@ Clocks, compute units, VRAM and hardware video on the original PS5 and the Slim.
 | 40 CU unlock | More GPU power on units whose disabled pairs are good; artefacts, a purple tint or crashes on units where one isn't, see [40 CU unlock](/troubleshooting/gpu#40-cu-unlock). Don't use it on a Pro. | Silicon lottery |
 | HEVC encoding | The video engine corrupts colours with P-frames (red screen when streaming or recording). Use H.264, or HEVC with I-frames only, see [VCN](/troubleshooting/gpu#using-it-with-ffmpeg). | Known not to work |
 | GPU fault at session switches | Switching between a Gamescope session and a desktop can trigger a GPU page fault and `ring gfx_0.0.0 timeout`, most often at 4K120 on some TVs. It is on the compositor side; keep the desktop at 4K60 and switch sessions at the boot instead, see [Boot to the desktop](/post-install/boot-to-desktop). On a PS5 Pro the fault isn't recovered (`GPU Recovery Failed`) and the screen stays black until a restart. If you hit it, save the coredump before restarting: `sudo cp /sys/class/drm/card0/device/devcoredump/data ~/gpu-coredump.txt`. | Open |
-| `Failed to pin framebuffer: -ENOMEM` | VRAM was full: Game Mode shows a game's picture straight from VRAM, and a game that filled it left no room for Game Mode's own buffers. PS5 Bazzite Deck v3.0.2 keeps 512 MiB of VRAM for the Game Mode session (`ps5-report`: `VRAM floor for Game Mode`), so games that failed at start now start; it can still happen after opening the Steam overlay several times. To test against that, from v3.0.3: `echo 512 \| sudo tee /sys/module/amdgpu/parameters/ps5_scanout_reserve` (a kernel switch, off by default; `sudo rpm-ostree kargs --append=amdgpu.ps5_scanout_reserve=512` to keep it). Keep VRAM at 4 GB or more. Older versions: Steam's Developer → Force Composite helps some games. Don't use `amdgpu.sg_display=1`: it stops the PS5 from starting. Found by Delta and Max | Reduced in v3.0.2 |
+| `Failed to pin framebuffer: -ENOMEM` | VRAM was full: a game left no room for Game Mode's own picture buffers. Fixed in PS5 Bazzite Deck v3.2 by the [Game Mode VRAM budget](#game-mode-vram-budget) (Delta, Max). Older versions: Steam's Developer → Force Composite helps some games. Don't use `amdgpu.sg_display=1`: it stops the PS5 from starting | Fixed in v3.2 |
 | Graphical glitches in one game | Glitches in a single game. Add `RADV_DEBUG=nohiz %command%` to that game's launch options, see [Performance tips](#performance-tips). | Workaround |
 | No AV1 decode, no GPU load sensor on the base PS5 | AV1 video falls back to the CPU; KDE's system monitor shows no GPU usage, see [Browser video](/post-install/browser-video). | Hardware limits |
 
@@ -86,17 +86,25 @@ A corrupted picture, missing geometry or a hang in one game: hide the queue for 
 | --- | --- |
 | 512 MB (default) | `20000000` |
 | 1 GB | `40000000` |
-| 2 GB | `80000000` |
+| 2 GB (PS5 Bazzite Deck from v3.2) | `80000000` |
 | 4 GB | `100000000` |
 | 5 GB | `140000000` |
-| 6 GB (recommended for gaming) | `180000000` |
+| 6 GB (other images, for gaming) | `180000000` |
 | 8 GB | `200000000` |
 
-- **PS5 Bazzite Deck sets 6 GB** from v2.6.1. Check: `cat /boot/efi/vram.txt` (`0x180000000`) and the VRAM line of `ps5-report`.
-- **Gaming: 6 GB.** A game that crashes after a long session with RAM nearly full: 5 GB. 4 GB frees more RAM but leaves the picture short of VRAM: glitches, and games dropping out of Game Mode.
+- **PS5 Bazzite Deck sets 2 GB** from v3.2, existing installs included (6 GB from v2.6.1 to v3.1). With it, a 10 GiB GTT limit and a 10 GiB swap file, Game Mode gives every Steam game one shared VRAM budget and keeps its own picture out of their reach ([Delta's design](#game-mode-vram-budget)). Check: `cat /boot/efi/vram.txt` (`0x80000000`) and the GPU section of `ps5-report`.
+- **Other images, gaming: 6 GB.** A game that crashes after a long session with RAM nearly full: 5 GB. 4 GB frees more RAM but leaves the picture short of VRAM: glitches, and games dropping out of Game Mode.
 - **Not gaming: leave the default.** Reserved VRAM is taken from everything else.
 
-The GPU can use more than the minimum: up to `vram.txt + (remaining RAM) / 2`, about 10 GB with 6 GB set. A game that needs more crashes with `Not enough memory for command submission`. Raise the ceiling with `ttm.pages_limit` in `cmdline.txt`: the size in GB × 262144, so `ttm.pages_limit=2621440` for 10 GB. It doesn't make games faster.
+The GPU can use more than the minimum: up to `vram.txt + (remaining RAM) / 2`, about 10 GB with 6 GB set (PS5 Bazzite Deck from v3.2: `ttm.pages_limit=2621440` by default, 10 GiB). A game that needs more crashes with `Not enough memory for command submission`. Raise the ceiling with `ttm.pages_limit` in `cmdline.txt`: the size in GB × 262144, so `ttm.pages_limit=2621440` for 10 GB. It doesn't make games faster.
+
+### Game Mode VRAM budget {#game-mode-vram-budget}
+
+From PS5 Bazzite Deck v3.2. Game Mode's compositor (gamescope) needs room in VRAM for every new picture buffer, for example each time the Steam overlay opens; when a game had filled VRAM, that failed (`Failed to pin framebuffer`) and Game Mode dropped to the desktop. Now gamescope keeps 512 MiB for itself, and all Steam games share one budget (1.5 GiB with the 2 GB split): beyond it, a game's memory goes to system RAM, which on the PS5 is the same memory. Designed by Delta (`ps5-dmem`), tested by Max on Rift Apart, Returnal, Avowed and Miles Morales.
+
+- Settings: `~/.config/ps5-dmem.conf`, then restart Game Mode. `ps5-report` shows the game budget in its GPU section.
+- Only in Game Mode: in Desktop Mode games use VRAM as before, so a game that needs more than 2 GB may run better in Game Mode.
+- A swap file of 10 GiB is created at `/var/swap/swapfile` on the first start when there's room (`sudo touch /etc/ps5-bazzite-deck/swap-off` to turn it off).
 
 ## Performance tips {#performance-tips}
 
