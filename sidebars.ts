@@ -108,7 +108,7 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           label: 'PS5 Bazzite Deck',
           link: {type: 'doc', id: 'updating/bazzite-deck'},
-          items: ['updating/bootc', 'updating/legacy'],
+          items: ['updating/bootc'],
         },
         'updating/other-images',
       ],

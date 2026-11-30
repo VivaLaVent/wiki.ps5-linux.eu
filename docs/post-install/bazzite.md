@@ -24,7 +24,7 @@ Updating, Stable or Beta, which version runs and rolling back are on [Updating: 
 | SSH | Desktop Mode | `steamos-session-select plasma` |
 | SSH | Game Mode | `steamos-session-select gamescope` |
 
-From v2.6.1, PS5 Bazzite Deck starts in Desktop Mode. To start in Game Mode instead, turn off **Default to Desktop Mode on startup** in Steam's system settings in Game Mode, or run `ujust set-default-game-mode` (and `ujust set-default-desktop` to go back). The setting applies from the next start. If it still starts in Desktop Mode after that, report it in `#bazzite-problems` with the output of `ls -l /etc/sddm.conf.d; cat /etc/sddm.conf.d/*`.
+A fresh install of PS5 Bazzite Deck starts in Game Mode, as Bazzite Deck does (from v3.4; installs from v2.6.1 to v3.3.1 start in Desktop Mode and keep that). To change it, use **Default to Desktop Mode on startup** in Steam's system settings in Game Mode, or run `ujust set-default-desktop` (and `ujust set-default-game-mode` to go back). The setting applies from the next start. If it still starts in Desktop Mode after that, report it in `#bazzite-problems` with the output of `ls -l /etc/sddm.conf.d; cat /etc/sddm.conf.d/*`.
 
 On some TVs the picture doesn't come back after **Switch to Desktop**, see [Display and HDMI](/troubleshooting/display#switch-to-desktop).
 

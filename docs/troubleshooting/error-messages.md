@@ -30,7 +30,7 @@ Send the Linux loader as the only payload. If etaHEN, kstuff or anything else ra
 
 ### "Unknown format", or the loader says "Couldn't find bzImage" (system software 4.x) {#gpt-first-lba}
 
-On PS5 system software 4.x, the PS5 can't read a drive flashed with a PS5 Bazzite Deck image older than v2.11: one field of its partition table (first usable LBA 2048) trips a bug in that system software. Newer system software and Legacy drives aren't affected.
+On PS5 system software 4.x, the PS5 can't read a drive flashed with a PS5 Bazzite Deck image older than v2.11: one field of its partition table (first usable LBA 2048) trips a bug in that system software. Newer system software isn't affected.
 
 - **Flash v2.11 or newer,** or
 - **fix the drive you have** from a PC. It changes that one field, not your data, and only shows what it would do without `--apply`:
@@ -159,10 +159,6 @@ PS5 Bazzite Deck up to v2.6.3: Steam's update button can't update the PS5 (Bazzi
 ### "No update available" {#no-update-available}
 
 Your channel has nothing newer. On **Stable**, that is the release marked **Latest**: to get a pre-release, switch to Beta, see [Stable or Beta](/updating/bootc#update-channels). [Which version runs](/updating/bootc#which-version-runs) shows what you have.
-
-### Legacy update: "this is not a PS5 Bazzite Deck install" {#legacy-update-this-is-not-a-ps5-bazzite-deck-install}
-
-Legacy installs are no longer updated, so this command no longer applies. Switch to bootc, see [Switching from Legacy](/updating/legacy).
 
 ### Black screen after a kernel update on an M.2 install {#kernel-update-breaks-m2-boot}
 

@@ -27,7 +27,7 @@ It is broken on the PS5 and can't be dismissed once it starts. Turn it off in yo
 
 ## Set the GPU memory
 
-For gaming, set `vram.txt` on the boot partition to 6 GB, `180000000` (a hexadecimal byte count), see [Edit vram.txt](/post-install/boot-options#edit-vramtxt). PS5 Bazzite Deck sets its own memory setup instead (2 GB with a Game Mode VRAM budget, from v3.2), see [VRAM](/troubleshooting/gpu#vram). Why 6 GB, and when to choose less or raise `ttm.pages_limit`, is on [VRAM](/troubleshooting/gpu#vram).
+For gaming, set `vram.txt` on the boot partition to 6 GB, `180000000` (a hexadecimal byte count), see [Edit vram.txt](/post-install/boot-options#edit-vramtxt). PS5 Bazzite Deck sets its own memory setup instead (1 GB with the kernel's scanout segment, from v3.4), see [VRAM](/troubleshooting/gpu#vram). Why 6 GB, and when to choose less or raise `ttm.pages_limit`, is on [VRAM](/troubleshooting/gpu#vram).
 
 ## Gaming performance {#gaming-performance}
 

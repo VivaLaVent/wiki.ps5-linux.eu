@@ -9,7 +9,7 @@ applies_to: bazzite-deck
 
 # PS5 Bazzite Deck
 
-[Bazzite](https://bazzite.gg) in Steam Deck mode for the PS5. It starts in the KDE desktop with **Game Mode** (the Steam Deck interface) one click away, runs from a USB drive or the M.2 slot, and is started by the Linux loader. The PS5 itself isn't changed: restart or power off, and it starts its own system.
+[Bazzite](https://bazzite.gg) in Steam Deck mode for the PS5. It starts in **Game Mode** (the Steam Deck interface) with the KDE desktop one click away, runs from a USB drive or the M.2 slot, and is started by the Linux loader. The PS5 itself isn't changed: restart or power off, and it starts its own system.
 
 - **Download:** [releases](https://github.com/VivaLaVent/ps5-bazzite-deck/releases)
 - **Help:** [Discord](https://discord.gg/ps5linux), channel `#bazzite-problems`
@@ -28,10 +28,6 @@ The whole system is one image, built by GitHub Actions like Bazzite itself.
 - Games, settings and files are kept.
 
 Start it with **bazzite-bootc-loader** from the same release ([Which loader](/getting-started/loader#which-loader)); it starts other images too.
-
-:::note[Installed before v2.5?]
-That is the **Legacy** form (`legacy` on the Install line of `ps5-report`), no longer updated: [switch to bootc](/updating/legacy).
-:::
 
 ## What works on your console
 
