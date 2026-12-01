@@ -80,7 +80,7 @@ IW620: if Wi-Fi is missing after a warm reboot, power off and start with the loa
 
 ## Download and extract
 
-1. Download the `ps5-bazzite-deck-bootc-vX.Y.img.7z.00*` files, the `.sha256` file and `bazzite-bootc-loader-vX.Y.elf` from the [release marked Latest](https://github.com/VivaLaVent/ps5-bazzite-deck/releases) into one folder.
+1. Download the `ps5-bazzite-deck-bootc-vX.Y.img.7z.00*` files, the `.sha256` file and `bazzite-bootc-loader-vX.Y.elf` from the [release marked Latest](https://github.com/VivaLaVent/ps5-bazzite-deck/releases/latest) into one folder.
 2. Check them: `sha256sum -c --ignore-missing <file>.img.sha256` on Linux, or `Get-FileHash <file> -Algorithm SHA256` per volume on Windows.
 3. Extract the `.001` file with [7-Zip](https://7-zip.org) (Windows), Keka (macOS) or `7z x` (Linux). The `.img` is what you flash.
 
