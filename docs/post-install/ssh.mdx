@@ -18,7 +18,7 @@ SSH opens a terminal on the PS5 from another device on the same network. It work
 
 | Image | SSH on by default | Log in as |
 | --- | --- | --- |
-| PS5 Bazzite Deck | yes | the user you created at the first start (`ps5`, password `ps5`, on installs from before v3.4) |
+| PS5 Bazzite Deck | yes | `ps5`, password `ps5` |
 | Ubuntu, Arch, CachyOS, Fedora | yes | the user you created on the first start |
 | Debian | **no** (its default password is public) | the user you created; turn SSH on first: `sudo systemctl enable --now ssh.service` |
 | Proxmox VE | yes | `root` |
@@ -147,7 +147,7 @@ ssh-copy-id ps5@192.168.1.50
 | --- | --- |
 | `Connection timed out`, `No route to host` | Wrong address, the PS5 isn't in Linux yet, or it's on another network. Check the address in the router. If Linux didn't get as far as the network, the problem is the start, not SSH. |
 | `Connection refused` | Linux runs, but SSH is off (Debian): turn it on as in the table above. |
-| `Permission denied` | Wrong user or password. On PS5 Bazzite Deck it's the user you created at the first start (`ps5` before v3.4), not `root` or `steam`. |
+| `Permission denied` | Wrong user or password. On PS5 Bazzite Deck the user is `ps5`, not `root` or `steam`. |
 | `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` | Expected after switching the console to another install (a reflash, another drive): each install has its own key. `ssh-keygen -R 192.168.1.50`, then connect again. If you changed nothing on the console, don't connect, and ask on Discord. |
 | `ssh: command not found` (Windows) | Install the OpenSSH Client, see [Connect](#connect-over-ssh). |
 

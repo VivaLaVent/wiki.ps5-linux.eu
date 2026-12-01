@@ -18,7 +18,7 @@ On the PS5 in Desktop Mode, open a terminal (Konsole) and run:
 ujust setup-decky install
 ```
 
-Enter your user's password (`ps5` on installs from before v3.4, unless you changed it). Switch to Game Mode: a plug icon appears at the bottom of the quick access menu. `ujust setup-decky status` shows whether it is installed, and `ujust setup-decky uninstall` removes it again.
+Enter your password (`ps5` unless you changed it). Switch to Game Mode: a plug icon appears at the bottom of the quick access menu. `ujust setup-decky status` shows whether it is installed, and `ujust setup-decky uninstall` removes it again.
 
 ## Install a plugin
 
