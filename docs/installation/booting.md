@@ -21,7 +21,7 @@ Jailbreak your PS5 with the exploit for your firmware (see [Supported firmware](
 :::danger[Send the Linux loader as the only payload]
 etaHEN, kstuff and other payloads change the console in ways the Linux loader can't undo, so Linux doesn't boot after them. If one has already run, **restart the PS5**, jailbreak again and send only the Linux loader.
 
-With an autoloader, put only the Linux loader `.elf` in `autoload.txt`. PS5 Bazzite Deck keeps a `ps5_autoloader` folder with its own loader and `autoload.txt` on its boot drive, and updates it with every release (from v3.3.1). Some setups are more reliable with an older autoloader version than with the newest.
+With an autoloader, put only the Linux loader `.elf` in `autoload.txt`. PS5 Bazzite Deck can keep that up to date for you: create the folder once with `sudo mkdir /boot/efi/ps5_autoloader` and restart, and every update puts its own loader and `autoload.txt` there (from v3.4.1). Delete the folder to stop. Some setups are more reliable with an older autoloader version than with the newest.
 :::
 
 There is no permanent jailbreak: the console starts clean every time, so every Linux session begins with the exploit. Once the exploit has run, the PS5 listens on port `9021` for the Linux loader.
