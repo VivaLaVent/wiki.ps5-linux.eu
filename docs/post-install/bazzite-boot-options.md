@@ -13,7 +13,7 @@ How `cmdline.txt` and `vram.txt` work, how to edit them from a PC, and every opt
 
 ## The default line
 
-The line is written from the system's own kernel arguments: `root=` names the partition by UUID, `ostree=` the version to start, and from v2.7.1 `firmware_class.path=/etc/firmware` lets the IW620 Wi-Fi driver find its firmware at its first load.
+The line is written from the system's own kernel arguments: `root=` names the partition by UUID, `ostree=` the version to start, and from v2.7.1 `firmware_class.path=/etc/firmware` lets the IW620 Wi-Fi driver find its firmware at its first load. From v3.4.3 it also holds `tsc=nowatchdog` (high-resolution timers) and `thp_anon=` and `thp_shmem=` (large memory pages in every size), all three by Delta.
 
 ## Add or remove an option {#edit}
 

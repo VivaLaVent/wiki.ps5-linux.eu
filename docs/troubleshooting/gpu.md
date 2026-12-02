@@ -107,6 +107,7 @@ From PS5 Bazzite Deck v3.4, by Delta. The display can only show an unbroken bloc
 ## Performance tips {#performance-tips}
 
 - **Micro-stutter:** remove `idle=halt` from `cmdline.txt`.
+- **High-resolution timers** are on from PS5 Bazzite Deck v3.4.3 (`tsc=nowatchdog`, by Delta). Linux otherwise can't time short waits precisely on the PS5; Delta measured Elden Ring going from 39 to 47 fps. Back to the old timers: `sudo rpm-ostree kargs --delete=tsc=nowatchdog`.
 - **Glitches in one game:** `RADV_DEBUG=nohiz %command%` in that game's launch options only; it costs performance.
 - The [AMD BC-250 documentation](https://elektricm.github.io/amd-bc250-docs/) covers the same GPU. Its VRAM section doesn't apply to the PS5.
 

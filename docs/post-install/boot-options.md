@@ -115,6 +115,8 @@ The exact line is on the page for your image ([PS5 Bazzite Deck](/post-install/b
 | Display and HDMI | `usbc_dp.enable=1` | DisplayPort output on the front USB-C port (USB-C displays, PS VR2). Not with the boot drive in that port | all | [HDMI](/troubleshooting/display) |
 | Display and HDMI | `hdmi.vrr=0` | Never offers VRR. Steam's **Settings → Display** also turns it off | Deck | [VRR](/troubleshooting/display#vrr-on-flava3) |
 | Display and HDMI | `hdmi.rgb_range=<0,1,2>` | RGB range flag sent to the TV: 1 full (default), 2 limited, 0 none | Deck | [RGB range](/troubleshooting/display#rgb-range) |
+| Display and HDMI | `hdmi.flava3_hdcp=-1` | FLAVA3: the behaviour before v3.4.3, where HDCP isn't switched off before a mode change. Default 3 (off), as upstream's `hdmi.hdcp_mode` | Deck | [HDMI](/troubleshooting/display#display-settings) |
+| Display and HDMI | `amdgpu.ps5_dentist_kick=0`, `amdgpu.ps5_underflow_recovery=0` | Switch off one part of the fix for a black screen at the start (v3.4.3, by Delta). For testing only | Deck | [HDMI](/troubleshooting/display#display-settings) |
 | Display and HDMI | `hdmi.modes_100hz=1` | v2.6.1 to v2.6.3 only: offers 1080p, 1440p and 4K at 100 Hz on FLAVA3. From v2.7 these modes are always offered | Deck | [HDMI](/troubleshooting/display) |
 | Display and HDMI | `hdmi.frl_yuv420=<0,1,2>` | 4:2:0 over native FRL: 0 off, 1 as a fallback (default), 2 preferred | upstream |  |
 | Display and HDMI | `hdmi.frl_recovery=0` | Turns off the retries after a failed FRL link | upstream |  |
@@ -123,6 +125,7 @@ The exact line is on the page for your image ([PS5 Bazzite Deck](/post-install/b
 | Display and HDMI | `hdmi.extended_modes=<0,1,2>` | Modes the chip can drive but the EDID doesn't list: 0 off, 1 offered (default), 2 preferred | upstream |  |
 | GPU and memory | `amdgpu.ps5_cu_unlock=3` | Unlocks the disabled compute units (40 instead of 36). Original PS5 and Slim only; artefacts on some consoles | all | [40 CU unlock](/troubleshooting/gpu#40-cu-unlock) |
 | GPU and memory | `ttm.pages_limit=…` | Raises how much system memory the GPU may borrow (GTT). Only for games that run out of GPU memory | all | [VRAM](/troubleshooting/gpu#vram) |
+| GPU and memory | `tsc=nowatchdog` | High-resolution timers. In PS5 Bazzite Deck's default line from v3.4.3; don't add it on a kernel without that release's display fix, most starts then end in a black screen | Deck | [Performance tips](/troubleshooting/gpu#performance-tips) |
 | GPU and memory | `ps5_gpufreq.temp_limit=<50-95>` | Thermal limit of the GPU clock governor, 85 °C by default | Deck, upstream | [GPU](/troubleshooting/gpu) |
 | GPU and memory | `amdgpu.ps5_viola_fw=0` | PS5 Pro: use the base PS5's GPU firmware (36 CUs). For comparisons and troubleshooting | Deck, upstream | [PS5 Pro](/troubleshooting/ps5-pro#gpu-driver) |
 | GPU and memory | `ps5_fan.curve=1` | Starts with the kernel fan curve instead of the console's firmware control (from v2.6.1) | Deck | [Fan control](/troubleshooting/fan) |

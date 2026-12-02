@@ -21,6 +21,8 @@ Modes, black screens, 4K120, VRR and HDR. Performance once there is a picture is
 | Colours too dark or washed out without HDR | [RGB range](#rgb-range) |
 | No picture until the HDMI cable is replugged | Turn off the TV's HDMI Device Link/CEC and auto input switching; report it with `ps5-report` |
 | Black after choosing a mode | Desktop: wait 15 seconds, the old mode returns. Game Mode keeps it: [change the mode](#change-the-mode-from-a-desktop) over SSH |
+| Black after every change of resolution or refresh rate, until a cold start (FLAVA3) | PS5 Bazzite Deck v3.4.3 switches HDCP off before each mode change, as upstream kernels do. Not yet confirmed on a console: report the result with `ps5-report` |
+| Black at the start now and then, fine at the next start | Start again with the loader. PS5 Bazzite Deck v3.4.3 has a kernel fix for it (by Delta) |
 | TV dark at every mode after trying 4K120 | Unplug the TV's power for a minute, then start the console |
 | Black screen in a game on a PS5 Pro | [PS5 Pro](/troubleshooting/ps5-pro#other-problems-on-the-pro) |
 
