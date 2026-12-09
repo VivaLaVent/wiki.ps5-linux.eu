@@ -28,10 +28,9 @@ applies_to: all
 
 ## Set the fan on PS5 Bazzite Deck {#idle}
 
-The console keeps the fan slow until the chip reaches its target, idle included. That's safe; clicking after shutdown is the case cooling down. In `cmdline.txt` ([how](/post-install/boot-options)):
+The console keeps the fan slow until the chip reaches its target, idle included. That's safe; clicking after shutdown is the case cooling down. `ps5_fan.target=70` in `cmdline.txt` ([how](/post-install/boot-options)) sets another target, 40 °C up to Sony's 91. Lower is cooler and louder.
 
-- `ps5_fan.target=70`: another target, 40 °C up to Sony's 91. Lower is cooler and louder.
-- `ps5_fan.curve=1`: the kernel curve instead, about 60 °C at idle, louder under load.
+The kernel curve instead runs about 60 °C at idle and is louder under load: [PS5 Hardware Control](#hwcon) with **Restore on Startup**, or `pwm1_enable` 2 in the [hwmon driver](#hwmon-driver) until the next start. Up to v3.4.5, `ps5_fan.curve=1` in `cmdline.txt` started with it.
 
 Back to the console's control without a restart:
 
@@ -47,6 +46,8 @@ NotHavocc's tool sets a curve or a target from a window: [ps5-hwcon-plugin](http
 ## The hwmon driver {#hwmon-driver}
 
 For the kernel curve and manual control. Find it: `grep -l ps5_fan /sys/class/hwmon/hwmon*/name`
+
+PS5 Bazzite Deck from v3.4.6 and upstream `main` from 9 December 2026 answer reads of the temperatures and `pwm1` from values at most 5 seconds old. Before, each read went to the console's power controller, and a monitoring tool polling every sensor could power the console off.
 
 | Attribute | Meaning |
 | --- | --- |

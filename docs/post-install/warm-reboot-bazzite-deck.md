@@ -29,7 +29,7 @@ ps5-warm-reboot off
 
 ## What reboots warm
 
-With warm reboots on, **every restart** is a warm one: **Restart** in Steam, in the desktop's power menu, and `sudo reboot` in a terminal. **Power off** always powers off. If the kernel on the boot partition can't be loaded, the console falls back to a normal restart through the PS5 OS; you start Linux with the loader as usual.
+With warm reboots on, **every restart** is a warm one: **Restart** in Steam, in the desktop's power menu, and `sudo reboot` in a terminal. **Power off** always powers off. If the kernel on the boot partition can't be loaded, the console falls back to a normal restart through the PS5 OS; you start Linux with the loader as usual. From v3.4.5, an M.2 install started without the boot USB drive loads the kernel from its own `/boot` instead.
 
 To go back to the PS5 OS once while warm reboots are on, run `ps5-reboot-to-ps5`. The next restart after that is warm again.
 

@@ -51,7 +51,7 @@ The basics (6 GB in `vram.txt`, and on other distros the fan, clocks and Wi-Fi d
 
 ### Game streaming
 
-With a VCN-enabled kernel (see [Hardware video (VCN)](/troubleshooting/gpu#video-engine)), streaming can use H.264 hardware encoding through VAAPI. HEVC encoding only works with I-frames, so keep streaming on H.264. Vulkan video encoding is not available on this GPU (GFX1013).
+With a VCN-enabled kernel (see [Hardware video (VCN)](/troubleshooting/gpu#video-engine)), streaming can use H.264 hardware encoding through VAAPI. HEVC encoding only works with I-frames, except on PS5 Bazzite Deck from v3.4.5 on the original PS5 and Slim, so elsewhere keep streaming on H.264. Vulkan video encoding is not available on this GPU (GFX1013).
 
 - **Sunshine and Moonlight:** set `encoder = vaapi` in Sunshine and turn HEVC and AV1 off so it stays on H.264. 1080p at 60 and at 120 Hz stream well, and a DualSense connected to the client is passed through. Without VCN the stream fails with `[h264_vulkan] Encoding of h264 is not supported by this device`.
 - **Steam Link:** works with x264 software encoding at the cost of noticeable CPU time.

@@ -35,6 +35,16 @@ To go back to the USB system: `sudo ps5-m2-install --back` (or the download line
 
 **Updates work as before,** with `sudo bootc upgrade`. Keep the USB drive plugged in for them.
 
+## If the M.2 install is gone {#partition-table}
+
+Two M.2 installs lost their partition table after an update to v3.4.3, and the cause is still unknown. Copy your files from an M.2 install somewhere safe before you update it.
+
+From v3.4.6, PS5 Bazzite Deck saves a copy of the M.2's partition table at every start, on the USB drive's boot partition and in `/var/lib/ps5-m2` on the M.2. If the console no longer starts from the M.2 and the drive shows no partition, the table can be written back from that copy with the M.2 in a Linux PC: follow [M.2 recovery](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/docs/m2-recovery.md). Nothing is written until you type `yes`. In a running USB system, `sudo ps5-m2-install --restore-steps` shows the same steps for your drive.
+
+:::warning[Don't reinstall over it]
+`m2_init` and `ps5-m2-install` both erase the M.2's Linux partition, files included. Restore the table first, or ask for help on Discord.
+:::
+
 ## Starting without the USB drive (experimental) {#usb-free}
 
 With the system on the M.2, the loader can also take its files from the PS5's own storage, so no USB drive is needed for a normal start. It is still being tested: keep the USB drive, it is the way back in.

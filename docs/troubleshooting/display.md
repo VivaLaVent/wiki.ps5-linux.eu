@@ -24,6 +24,7 @@ Modes, black screens, 4K120, VRR and HDR. Performance once there is a picture is
 | Black after every change of resolution or refresh rate, until a cold start (FLAVA3) | PS5 Bazzite Deck v3.4.3 switches HDCP off before each mode change, as upstream kernels do. Not yet confirmed on a console: report the result with `ps5-report` |
 | Black at the start now and then, fine at the next start | Start again with the loader. PS5 Bazzite Deck v3.4.3 has a kernel fix for it (by Delta) |
 | TV dark at every mode after trying 4K120 | Unplug the TV's power for a minute, then start the console |
+| 4K60 missing, or only as 4:2:0 | [4K60 only as 4:2:0](#4k60-only-420) |
 | Black screen in a game on a PS5 Pro | [PS5 Pro](/troubleshooting/ps5-pro#other-problems-on-the-pro) |
 
 ## Which modes work {#supported-resolutions}
@@ -158,6 +159,20 @@ Dark or washed-out colours without HDR: set the TV's HDMI black level to match. 
 
 4K60 RGB, 120 Hz and VRR disappear a few seconds after the start. PS5 Bazzite Deck writes the SCDC data such TVs expect; on other images, update the kernel.
 
+## 4K60 only as 4:2:0 {#4k60-only-420}
+
+Some TVs report a lower top HDMI clock in their EDID than they take, and then list 4K60 only as 4:2:0, or not at all. From v3.4.6, PS5 Bazzite Deck can use another limit. On the PS5 in Linux:
+
+```bash
+sudo rpm-ostree kargs --append=hdmi.tmds_khz=600000
+```
+
+Then power off and start with the loader. `600000` is 600 MHz, the most the driver offers. If the picture stays black: on a PC, remove ` hdmi.tmds_khz=600000` from the line in `cmdline.txt` on the drive's boot partition, start with the loader, then run `sudo rpm-ostree kargs --delete=hdmi.tmds_khz=600000`.
+
+:::note[Not tested on VERDE]
+Tested by niko86c on a FLAVA3 console with a Samsung TV that reports 300 MHz.
+:::
+
 ## Custom EDID {#custom-edid-injection}
 
 For a display whose EDID isn't read correctly:
@@ -236,4 +251,4 @@ The EDID, for a paste: `sudo cat /sys/class/drm/card0-DP-1/edid | base64 -w0; ec
 
 ## Kernel parameters
 
-All display parameters are on [Boot options](/post-install/boot-options#options). PS5 Bazzite Deck v2.10 adds four test switches (`hdmi.rearm`, `hdmi.edid_keep`, `hdmi.scdc_writes`, `hdmi.sleep_mute`, all on), see its [testing notes](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/docs/testing.md#display-switches).
+All display parameters are on [Boot options](/post-install/boot-options#options). PS5 Bazzite Deck v2.10 to v3.4.5 had test switches for parts of the display driver (`hdmi.rearm`, `hdmi.edid_keep`, `hdmi.scdc_writes`, `hdmi.sleep_mute` and later `hdmi.bt2020_rgb` and four `hdmi.verde_` ones, all on by default). From v3.4.6 what they switched is always on, and setting them has no effect.

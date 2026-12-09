@@ -27,7 +27,7 @@ What works on each model and what is inside the console. Each row links to the c
 | VRR (HDMI VRR displays; FreeSync-only from v2.7.1) | ✅ FLAVA3, BD | ✅ FLAVA3, BD | ✅ BD | [Display and HDMI](/troubleshooting/display) |
 | VERDE HDMI chip | ✅ up to 1080p120, 1440p60, 4K60 (PS5 Bazzite Deck from v2.7: also 100 Hz and 1440p120; from v3.0 HDR and 4K at 100/120 Hz); no VRR | same | n/a | [Display and HDMI](/troubleshooting/display) |
 | USB-C DisplayPort | 🧪 off by default | 🧪 | 🧪 | [Display and HDMI](/troubleshooting/display) |
-| Video decode and encode (VCN) | ✅ HEVC encode with I-frames only | ✅ | ✅ | [GPU](/troubleshooting/gpu#video-engine) |
+| Video decode and encode (VCN) | ✅ HEVC encode with I-frames only, except on BD from v3.4.5 | ✅ | ✅ | [GPU](/troubleshooting/gpu#video-engine) |
 | Ethernet | ✅ | ✅ | ✅ | [Ethernet](/troubleshooting/ethernet) |
 | Wi-Fi | ✅ IW620, out-of-tree driver | ✅ MediaTek | ✅ MediaTek | [Wi-Fi](/troubleshooting/wifi) |
 | Bluetooth | ✅ IW620 | ✅ BD | ✅ BD | [Bluetooth](/troubleshooting/bluetooth) |
@@ -81,7 +81,7 @@ The PS5 Pro has a bigger GPU and a different wireless chip, see [PS5 Pro](/troub
 ## Video
 
 - **HDMI 2.1 through the console's HDMI chip:** 1080p and 1440p at 60 and 120 Hz and 4K at 60 Hz on FLAVA3 consoles, 4K at 120 Hz on TVs that take the console's FRL link; VERDE consoles stop at 1080p120, 1440p60 and 4K60 (PS5 Bazzite Deck from v2.7: also 100 Hz and 1440p120). See [Display output](/troubleshooting/display#display-settings) and [Display and HDMI](/troubleshooting/display).
-- **Hardware video decode and encode (VCN):** working; HEVC encoding only with I-frames. See [Hardware video (VCN)](/troubleshooting/gpu#video-engine).
+- **Hardware video decode and encode (VCN):** working; HEVC encoding only with I-frames, except on PS5 Bazzite Deck from v3.4.5 on the original PS5 and Slim. See [Hardware video (VCN)](/troubleshooting/gpu#video-engine).
 
 ## Networking
 

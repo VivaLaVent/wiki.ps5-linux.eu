@@ -48,8 +48,11 @@ ps5-linux is a community project. Core contributors:
 | [NotHavocc](https://github.com/NotHavocc/ps5-hwcon-plugin) | PS5 hardware control plugin |
 | [DryhoppedIPA](https://github.com/DryhoppedIPA/bc250-gfx1013-fix) | Found why the compute queue corrupts on this GPU family (BC-250), the basis for async compute on the base PS5 |
 | [abrocoma](https://github.com/abrocoma) | CachyOS notes: display link lock, DualSense reconnect, boot-to-desktop and systemd ordering fixes |
-| [Delta](https://github.com/hexadecimal-2048) | On PS5 Bazzite Deck: the kernel's scanout segment against `Failed to pin framebuffer`, the fix for the black screen at the start, high-resolution timers, huge page sizes, the memory defaults and the swap path on bootc |
-| [ziernaht](https://github.com/ziernaht) | The console clock report, autoloader and disk image fixes, the VERDE hotplug guard reset |
+| [Delta](https://github.com/hexadecimal-2048) | On PS5 Bazzite Deck: the kernel's scanout segment against `Failed to pin framebuffer`, the fix for the black screen at the start, high-resolution timers, huge page sizes, the memory defaults and the swap path on bootc, GPU page tables in system memory |
+| [jzwmvqttmd-svg](https://github.com/jzwmvqttmd-svg) | On PS5 Bazzite Deck: HEVC encoding with P-frames, GPU recovery without a full reset, waking with a DualSense, the idle GPU clock fix, RADV settings for GDDR memory, warm reboots and boot partition handling on M.2 installs, the M.2 partition table copy, kernel options after `rpm-ostree upgrade`, more memory for the GPU |
+| [niko86c](https://github.com/niko86c) | `hdmi.tmds_khz` for TVs that under-report their HDMI clock |
+| [jerkiz](https://github.com/jerkiz) | Reports and analysis of the full boot partition, the boot partition check at every start, the clock on older system software and kernel options after `rpm-ostree upgrade` |
+| [ziernaht](https://github.com/ziernaht) | The console clock report, autoloader and disk image fixes, the VERDE hotplug guard reset, a security and reliability review of PS5 Bazzite Deck |
 | [petewins](https://github.com/petewins) | Report and analysis of the FLAVA3 black screen after mode changes |
 | [Gilles (VivaLaVent)](https://github.com/VivaLaVent) | [PS5 Bazzite Deck](/choose/bazzite-deck) and this wiki |
 

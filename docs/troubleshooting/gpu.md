@@ -23,7 +23,7 @@ Clocks, compute units, VRAM and hardware video on the original PS5 and the Slim.
 | --- | --- | --- |
 | GPU memory ceiling | A game that needs more than the GTT ceiling crashes with `Not enough memory for command submission`. Raise `ttm.pages_limit` rather than a fixed `vram.txt` carve-out, see [VRAM](/troubleshooting/gpu#vram). | Documented fix |
 | 40 CU unlock | More GPU power on units whose disabled pairs are good; artefacts, a purple tint or crashes on units where one isn't, see [40 CU unlock](/troubleshooting/gpu#40-cu-unlock). Don't use it on a Pro. | Silicon lottery |
-| HEVC encoding | The video engine corrupts colours with P-frames (red screen when streaming or recording). Use H.264, or HEVC with I-frames only, see [VCN](/troubleshooting/gpu#using-it-with-ffmpeg). | Known not to work |
+| HEVC encoding | The video engine corrupts colours with P-frames (pink or red frames when streaming or recording). PS5 Bazzite Deck v3.4.5 fixes it on the original PS5 and the Slim. On other kernels use H.264, or HEVC with I-frames only, see [VCN](/troubleshooting/gpu#using-it-with-ffmpeg). | Fixed in v3.4.5 (PS5 Bazzite Deck) |
 | GPU fault at session switches | Switching between a Gamescope session and a desktop can trigger a GPU page fault and `ring gfx_0.0.0 timeout`, most often at 4K120 on some TVs. It is on the compositor side; keep the desktop at 4K60 and switch sessions at the boot instead, see [Boot to the desktop](/post-install/boot-to-desktop). On a PS5 Pro the fault isn't recovered (`GPU Recovery Failed`) and the screen stays black until a restart. If you hit it, save the coredump before restarting: `sudo cp /sys/class/drm/card0/device/devcoredump/data ~/gpu-coredump.txt`. | Open |
 | `Failed to pin framebuffer: -ENOMEM` | No unbroken block of VRAM was free for Game Mode's picture: games had broken VRAM into pieces, however much was free in total. Fixed in PS5 Bazzite Deck v3.4 by Delta's [scanout segment](#scanout-segment) in the kernel. Older versions: Steam's Developer → Force Composite helps some games. Don't use `amdgpu.sg_display=1`: it stops the PS5 from starting | Fixed in v3.4 |
 | Graphical glitches in one game | Glitches in a single game. Add `RADV_DEBUG=nohiz %command%` to that game's launch options, see [Performance tips](#performance-tips). | Workaround |
@@ -85,18 +85,20 @@ A corrupted picture, missing geometry or a hang in one game: hide the queue for 
 | Size | `vram.txt` value |
 | --- | --- |
 | 512 MB (default) | `20000000` |
-| 1 GB (PS5 Bazzite Deck from v3.4) | `40000000` |
-| 2 GB | `80000000` |
+| 1 GB (PS5 Bazzite Deck v3.4 to v3.4.3) | `40000000` |
+| 2 GB (PS5 Bazzite Deck from v3.4.4) | `80000000` |
 | 4 GB | `100000000` |
 | 5 GB | `140000000` |
 | 6 GB (other images, for gaming) | `180000000` |
 | 8 GB | `200000000` |
 
-- **PS5 Bazzite Deck sets 1 GB** from v3.4, existing installs included (2 GB in v3.2 to v3.3.1, 6 GB before). Games keep most of their memory in system RAM, which on the PS5 is the same memory; the kernel's [scanout segment](#scanout-segment) keeps the picture placeable. Check: `cat /boot/efi/vram.txt` (`0x40000000`).
+- **PS5 Bazzite Deck sets 2 GB** from v3.4.4. With 1 GB (v3.4 to v3.4.3) some games froze the whole console, so v3.4.4 moves an install from 1 GB to 2 GB once and keeps a size you chose (2 GB in v3.2 to v3.3.1, 6 GB before). Games keep most of their memory in system RAM, which on the PS5 is the same memory; the kernel's [scanout segment](#scanout-segment) keeps the picture placeable. Check: `cat /boot/efi/vram.txt` (`0x80000000`).
 - **Other images, gaming: 6 GB.** A game that crashes after a long session with RAM nearly full: 5 GB. 4 GB frees more RAM but leaves the picture short of VRAM: glitches, and games dropping out of Game Mode.
 - **Not gaming: leave the default.** Reserved VRAM is taken from everything else.
 
 The GPU can use more than the minimum: up to `vram.txt + (remaining RAM) / 2`, about 10 GB with 6 GB set (PS5 Bazzite Deck: `ttm.pages_limit=2621440` by default, 10 GiB, from v3.2). A game that needs more crashes with `Not enough memory for command submission`. Raise the ceiling with `ttm.pages_limit` in `cmdline.txt`: the size in GB × 262144, so `ttm.pages_limit=2621440` for 10 GB. It doesn't make games faster.
+
+From v3.4.6, PS5 Bazzite Deck's kernel no longer sets aside about 1.5 GB at the start for kexec handover, a feature the PS5 doesn't use: that memory is free for games. `kho=on` in `cmdline.txt` sets it aside again.
 
 ### Scanout segment {#scanout-segment}
 
@@ -145,7 +147,7 @@ Hardware video decode and encode work in every current kernel.
 | Decode MPEG-2 | ✅ Working, very close but not bit-exact |
 | Encode H.264 | ✅ Working |
 | Encode HEVC, I-frames only | ✅ Working |
-| Encode HEVC, normal GOP with P-frames | ❌ Broken: corrupt colours at every tested bitrate |
+| Encode HEVC, normal GOP with P-frames | ✅ PS5 Bazzite Deck from v3.4.5 on the original PS5 and Slim (jzwmvqttmd-svg's firmware fix, tested on an original PS5). ❌ Other kernels: corrupt colours at every tested bitrate |
 | Decode H.264 High 10, AV1, VP8, Theora, MPEG-4 Part 2 | ❌ Not supported by the hardware |
 
 Check it with `vainfo` (package `libva-utils` or `vainfo`).

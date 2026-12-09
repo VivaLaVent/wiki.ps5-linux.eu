@@ -18,5 +18,6 @@ Sound goes out over HDMI with the picture.
 | The HDMI output is listed but silent | Switching the sound server from PipeWire to PulseAudio has helped on some images |
 | No HDMI sound at all on a monitor, fine on a TV | No fix yet: use a USB or Bluetooth audio device |
 | Sound lags behind the picture | Update the kernel. If it remains, set the output to **Digital Surround 5.1 (HDMI)** instead of Digital Stereo |
+| Only two channels with 5.1 or 7.1 on a Slim or Pro with the VERDE chip | Known problem on PS5 Bazzite Deck, not fixed yet. Stereo works; AC-3 passthrough may |
 | A dropout every 40 seconds through a DisplayPort-to-HDMI adapter | Update the kernel |
 | No sound from the controller's speaker or headphone jack | Only over USB, see [DualSense](/post-install/dualsense#controller-quirks) |
