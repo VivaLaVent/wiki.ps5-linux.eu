@@ -39,7 +39,7 @@ Fixes for controllers that don't pair, connect or stay connected. Pairing itself
 lsusb | grep -i -e 1286:2059 -e 0e8d:3603 -e 0e8d:3605
 ```
 
-Each needs kernel fixes, which PS5 Bazzite Deck carries in its [`patches/`](https://github.com/VivaLaVent/ps5-bazzite-deck/tree/main/patches):
+Each needs kernel fixes, which PS5 Bazzite Deck carries in its [`kernel/patches/`](https://github.com/VivaLaVent/ps5-bazzite-deck/tree/main/kernel/patches):
 
 - <a id="iw620-marvell"></a>**IW620:** legacy LE commands for scanning, connecting and advertising; the repeated link key request answered; private addresses resolved by the host. Up to v3.4.5, `btusb.ps5_iw620_linkkey=0` and `btusb.ps5_iw620_le=0` turned the last two off.
 - <a id="mediatek-on-the-slim"></a>**MediaTek on the Slim:** ACL data on the second bulk OUT endpoint (`btusb.ps5_tx_ep` overrides it).

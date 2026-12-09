@@ -12,7 +12,7 @@ applies_to: not-bazzite-deck
 [PS5 Bazzite Deck](/choose/bazzite-deck) has two parts: a kernel package, built with the official [ps5-linux-image](https://github.com/ps5-linux/ps5-linux-image) builder from a recent stable kernel, rmuxnet's PS5 patch set and its own patches on top; and a bootc image, Bazzite's Steam Deck image with that kernel, the PS5 services and its own Vulkan driver (RADV) build. Users don't need any of it.
 
 :::info[Patch base]
-The stable kernel named in `build.sh` (`KERNEL_TAG`), plus [rmuxnet/ps5-linux-patches-1](https://github.com/rmuxnet/ps5-linux-patches-1) at a pinned commit, then the image's patches in the order of [`patches/series`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/patches/series). Each release ships a `VERSIONS.md` with the exact pins and a `local-changes.diff` with the changes to the builder.
+The stable kernel named in [`kernel/build.sh`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/kernel/build.sh) (`KERNEL_TAG`), plus rmuxnet's patch set at a pinned commit ([mirror](https://github.com/VivaLaVent/ps5-linux-patches-rmux): his repository is gone from GitHub), then the image's patches in the order of [`kernel/patches/series`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/kernel/patches/series). On the console, `/usr/share/ps5-bazzite-bootc/VERSION` names what the image was built from.
 :::
 
 ## Kernel config changes
@@ -34,7 +34,7 @@ Applied to the patch set's `.config` before the build:
 
 ## Patch order
 
-The order matters: later patches are written against the tree state the earlier ones leave. [`build.sh`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/build.sh) first takes the out-of-tree IW620 Wi-Fi driver from ps5-linux-mwifiex at a pinned commit, with that repository's own patches in its order and `ext_scan=2` for hidden networks, then applies rmuxnet's `linux.patch` and the files in [`patches/series`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/patches/series) in this order:
+The order matters: later patches are written against the tree state the earlier ones leave. [`kernel/build.sh`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/kernel/build.sh) first takes the out-of-tree IW620 Wi-Fi driver from ps5-linux-mwifiex at a pinned commit, with that repository's own patches in its order and `ext_scan=2` for hidden networks, then applies rmuxnet's `linux.patch` and the files in [`kernel/patches/series`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/kernel/patches/series) in this order:
 
 1. **Suspend-to-idle:** Dasloh's pull request.
 2. **Display:** the FLAVA3 and VERDE display stack: 4K120 over FRL, 1440p, VRR. Explained on [Display and HDMI](/troubleshooting/display).
@@ -51,7 +51,7 @@ Every patch file starts with a description of what it does and why.
 
 ## Files baked into the image
 
-Not kernel changes, but an image needs them too: a stable MAC for NetworkManager on the IW620, udev rules that keep the Bluetooth chips and the Salina xHCI powered, the `DefaultDependencies=no` drop-in for `ps5-stage-firmware.service` (see [Modules or sysctl settings not loading](/troubleshooting/error-messages#modules-or-sysctl-settings-not-loading)), the Linux-only Bluetooth address and connectable services (see [Bluetooth](/troubleshooting/bluetooth)), `hidp` loaded at boot, the warm-reboot units (see [Warm reboots](/post-install/warm-reboot)), and the Pro firmware staging (see [PS5 Pro](/troubleshooting/ps5-pro#gpu-firmware)). All under [`bootc/system_files/`](https://github.com/VivaLaVent/ps5-bazzite-deck/tree/main/bootc/system_files).
+Not kernel changes, but an image needs them too: a stable MAC for NetworkManager on the IW620, udev rules that keep the Bluetooth chips and the Salina xHCI powered, the `DefaultDependencies=no` drop-in for `ps5-stage-firmware.service` (see [Modules or sysctl settings not loading](/troubleshooting/error-messages#modules-or-sysctl-settings-not-loading)), the Linux-only Bluetooth address and connectable services (see [Bluetooth](/troubleshooting/bluetooth)), `hidp` loaded at boot, the warm-reboot units (see [Warm reboots](/post-install/warm-reboot)), and the Pro firmware staging (see [PS5 Pro](/troubleshooting/ps5-pro#gpu-firmware)). All under [`image/system_files/`](https://github.com/VivaLaVent/ps5-bazzite-deck/tree/main/image/system_files).
 
 ## Upstream repositories to track
 
@@ -66,7 +66,7 @@ Not kernel changes, but an image needs them too: a stable MAC for NetworkManager
 
 ## The bootc image
 
-[`bootc/Containerfile`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/bootc/Containerfile) starts from `ghcr.io/ublue-os/bazzite-deck:stable` and:
+[`image/Containerfile`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/image/Containerfile) starts from `ghcr.io/ublue-os/bazzite-deck:stable` and:
 
 - swaps Bazzite's kernel for the kernel package above, the way Bazzite's own build scripts do;
 - installs the PS5 scripts, services and udev rules from `files/`;
@@ -82,14 +82,15 @@ Linux or WSL with Docker, Podman and about 60 GB free. The kernel takes a couple
 ```bash
 git clone https://github.com/VivaLaVent/ps5-bazzite-deck
 cd ps5-bazzite-deck
-bash build.sh
+bash kernel/build.sh
 ```
 
 It writes the `linux-ps5` RPM to `~/ps5-build-7.3/linux-bin/`. Then build the image from the repository root:
 
 ```bash
-mkdir -p bootc/kernel && cp ~/ps5-build-7.3/linux-bin/linux-ps5-*.rpm bootc/kernel/
-podman build -f bootc/Containerfile -t ps5-bazzite-bootc .
+cp ~/ps5-build-7.3/linux-bin/linux-ps5-*.rpm image/rpm/
+bash image/build_files/fetch-bt-sync.sh
+podman build -f image/Containerfile -t ps5-bazzite-bootc .
 ```
 
-[`bootc/docs/building.md`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/bootc/docs/building.md) has the details: pinned inputs, signing and how the release workflow builds the disk image.
+[`docs/building.md`](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/docs/building.md) has the details: pinned inputs, signing and how the release workflow builds the disk image.

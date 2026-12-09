@@ -30,7 +30,7 @@ The loader reads only `bzImage`, `initrd.img`, `cmdline.txt` and `vram.txt` from
 | `kernel-X.Y.Z-<commit>` | An upstream release tag: kernel X.Y.Z built from `ps5-linux-patches` at that commit. Every push to `main` makes one, with `.deb`, `.pkg.tar.zst` and `.rpm` packages named `linux-ps5`. The commit is the part that tells releases apart. |
 | `X.Y.Z-PinkSoup`, tag `X.Y.Z-PinkSoup-<commit>` | rmuxnet's release: `-PinkSoup` is the local version his full-LTO builds carry (`-Clang-ThinLTO` and `-Clang-NoLTO` for the other `LTO` settings in `build.cfg`), followed by the commit. |
 | `X.Y.0-rc…` | A build of the same fork from a release candidate, from before the stable tag existed. |
-| PS5 Bazzite Deck `vX.Y` | An image version. Its kernel is stable Linux plus rmuxnet's patch set at a pinned commit plus the image's own patches; `build.sh` and `patches/series` in its repository name them. The kernel is called `X.Y.Z-viva`. |
+| PS5 Bazzite Deck `vX.Y` | An image version. Its kernel is stable Linux plus rmuxnet's patch set at a pinned commit plus the image's own patches; `kernel/build.sh` and `kernel/patches/series` in its repository name them. The kernel is called `X.Y.Z-viva`. |
 
 What you are running:
 
@@ -73,7 +73,7 @@ A patch set only applies to the kernel version it was made for; `git apply --che
 There are two layers, and a patch is written for one of them:
 
 - **A patch to the patch set** changes `linux.patch` and `.config` themselves. Upstream pull requests are this kind: download one with `curl -L -o pr.patch https://github.com/ps5-linux/ps5-linux-patches/pull/<number>.patch` and apply it in the `ps5-linux-patches` checkout (`git apply pr.patch` or `git am pr.patch`) **before** step 3 above. PS5 Bazzite Deck does this with the suspend-to-idle pull request.
-- **A patch to the kernel tree** changes kernel source files. PS5 Bazzite Deck's `patches/` are this kind: apply them in the kernel tree **after** step 3, in the order of `patches/series`. Each file's header says what it does.
+- **A patch to the kernel tree** changes kernel source files. PS5 Bazzite Deck's `kernel/patches/` are this kind: apply them in the kernel tree **after** step 3, in the order of `kernel/patches/series`. Each file's header says what it does.
 
 For every patch:
 

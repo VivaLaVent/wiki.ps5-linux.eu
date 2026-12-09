@@ -36,7 +36,7 @@ On PS5 system software 4.x, the PS5 can't read a drive flashed with a PS5 Bazzit
 - **fix the drive you have** from a PC. It changes that one field, not your data, and only shows what it would do without `--apply`:
 
   ```bash
-  curl -fsSLO https://raw.githubusercontent.com/VivaLaVent/ps5-bazzite-deck/main/bootc/tools/gpt-first-lba.py
+  curl -fsSLO https://raw.githubusercontent.com/VivaLaVent/ps5-bazzite-deck/main/tools/gpt-first-lba.py
   sudo python3 gpt-first-lba.py /dev/sdX --apply
   ```
 
