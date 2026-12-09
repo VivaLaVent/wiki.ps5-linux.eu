@@ -15,16 +15,20 @@ The PS5 kernel is stock Linux plus one patch file and a config. Two repositories
 
 | Repository | What it is | Get it as |
 | --- | --- | --- |
-| [rmuxnet/ps5-linux-patches-1](https://github.com/rmuxnet/ps5-linux-patches-1) | A fork on a newer stable kernel. Nearly everything in upstream `main` plus CPU and GPU clock drivers for the base PS5 and the Pro, its own Bluetooth patches, the IW620 Wi-Fi driver built in, and `build.sh`. | A zip with `install.sh` from its releases, or `build.sh` on the PS5. |
+| rmuxnet/ps5-linux-patches-1 ([copy](https://github.com/VivaLaVent/ps5-linux-patches-rmux)) | A fork on a newer stable kernel. Nearly everything in upstream `main` plus CPU and GPU clock drivers for the base PS5 and the Pro, its own Bluetooth patches, the IW620 Wi-Fi driver built in, and `build.sh`. | `build.sh` on the PS5. His releases went with the repository. |
 | [ps5-linux/ps5-linux-patches](https://github.com/ps5-linux/ps5-linux-patches) | The official patch set. Every push to `main` becomes a packaged release with the fan curve, the HDMI work, the Pro GPU and VCN. | `.deb`, `.pkg.tar.zst` and `.rpm` packages, or the [package repository](/post-install/package-repository). |
 
-rmuxnet's repository is a fork of the official one and its work is merged upstream over time. Use it unless you need the package manager route; the two differ in the details listed under [What is where](#what-is-where). What the version strings and branches mean, and how to apply single patches on top, is on [Kernel sources and patches](/choose/kernel-sources). [PS5 Bazzite Deck](/choose/bazzite-deck) has its own kernel, updated with the image, see [Updating](/updating/bazzite-deck).
+rmuxnet's repository is a fork of the official one and its work is merged upstream over time. He removed it from GitHub in November 2026, with its releases: install the official packages, or build his branch from the copy; the two differ in the details listed under [What is where](#what-is-where). What the version strings and branches mean, and how to apply single patches on top, is on [Kernel sources and patches](/choose/kernel-sources). [PS5 Bazzite Deck](/choose/bazzite-deck) has its own kernel, updated with the image, see [Updating](/updating/bazzite-deck).
 
 The loader always starts the kernel (`bzImage`) and initrd (`initrd.img`) from the FAT32 partition of the USB drive, labelled `boot` and usually mounted at `/boot/efi` (or `/efi` on Bazzite). Whatever way you install a kernel, it has to end up there.
 
 ## Install rmuxnet's release
 
-Download the release zip from the [releases page](https://github.com/rmuxnet/ps5-linux-patches-1/releases) (about 45 MB) and run its installer on the PS5:
+:::warning[Gone]
+rmuxnet removed his repository and its releases from GitHub in November 2026. Use a zip you already have, the official packages, or [build](#build) from the copy.
+:::
+
+Download the release zip from the releases page (about 45 MB) and run its installer on the PS5:
 
 ```bash
 unzip ps5-linux-<version>.zip
@@ -80,7 +84,7 @@ sudo apt install build-essential bc bison flex libssl-dev libelf-dev libncurses-
 ### Build
 
 ```bash
-git clone https://github.com/rmuxnet/ps5-linux-patches-1 ps5-linux-patches
+git clone https://github.com/VivaLaVent/ps5-linux-patches-rmux ps5-linux-patches
 cd ps5-linux-patches
 ./build.sh
 ```
@@ -106,7 +110,7 @@ The Wi-Fi driver for the Marvell IW620 (NXP `mwifiex`, already patched for the k
 Without the script, the steps are the usual ones. The `.config` is made with Clang, so always pass `LLVM=1`, and keep the folder name `ps5-linux-patches`: the config loads the [VCN firmware](/troubleshooting/gpu#video-engine) from `../ps5-linux-patches/firmware`. Use the kernel tag named in the first lines of `.config`.
 
 ```bash
-git clone https://github.com/rmuxnet/ps5-linux-patches-1 ps5-linux-patches
+git clone https://github.com/VivaLaVent/ps5-linux-patches-rmux ps5-linux-patches
 git clone --depth 1 --branch <kernel-tag> https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
 cd linux
 git apply ../ps5-linux-patches/linux.patch

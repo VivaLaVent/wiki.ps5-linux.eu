@@ -25,7 +25,7 @@ What works on each model and what is inside the console. Each row links to the c
 | 1080p/1440p 120 Hz, HDR | ✅ FLAVA3 chip | ✅ FLAVA3 chip | ✅ | [Display and HDMI](/troubleshooting/display) |
 | 4K 120 Hz | 🧪 FLAVA3, depends on the TV | 🧪 FLAVA3, depends on the TV | 🧪 | [Display and HDMI](/troubleshooting/display) |
 | VRR (HDMI VRR displays; FreeSync-only from v2.7.1) | ✅ FLAVA3, BD | ✅ FLAVA3, BD | ✅ BD | [Display and HDMI](/troubleshooting/display) |
-| VERDE HDMI chip | ✅ up to 1080p120, 1440p60, 4K60 (PS5 Bazzite Deck from v2.7: also 100 Hz and 1440p120; from v3.0 HDR and 4K at 100/120 Hz); no VRR | same | n/a | [Display and HDMI](/troubleshooting/display) |
+| VERDE HDMI chip | ✅ up to 1080p120, 1440p60, 4K60 (PS5 Bazzite Deck from v2.7: also 100 Hz and 1440p120; from v3.0 HDR and 4K at 100/120 Hz; from v3.4.7 the monitor's own 1440p timings, such as 1440p144); no VRR | same | n/a | [Display and HDMI](/troubleshooting/display) |
 | USB-C DisplayPort | 🧪 off by default | 🧪 | 🧪 | [Display and HDMI](/troubleshooting/display) |
 | Video decode and encode (VCN) | ✅ HEVC encode with I-frames only, except on BD from v3.4.5 | ✅ | ✅ | [GPU](/troubleshooting/gpu#video-engine) |
 | Ethernet | ✅ | ✅ | ✅ | [Ethernet](/troubleshooting/ethernet) |

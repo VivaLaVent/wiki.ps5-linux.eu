@@ -46,7 +46,7 @@ cat /proc/version
 | Repository | Branch | What it carries |
 | --- | --- | --- |
 | [ps5-linux/ps5-linux-patches](https://github.com/ps5-linux/ps5-linux-patches) | `main` | The official patch set. Changes land as pull requests (hotplug, HDR, CEC, USB-C DP, the Pro GPU, the fan curve, native FRL, the GPU governor). A package release per commit. |
-| [rmuxnet/ps5-linux-patches-1](https://github.com/rmuxnet/ps5-linux-patches-1) | `shitshow` (default) | The port to the newer stable series with `build.sh`, the clock drivers, his Bluetooth patches and the in-tree Wi-Fi driver; his releases are built from it, and PS5 Bazzite Deck builds on it at a pinned commit from v2.5. |
+| rmuxnet/ps5-linux-patches-1, removed from GitHub in November 2026 ([copy of `shitshow`](https://github.com/VivaLaVent/ps5-linux-patches-rmux)) | `shitshow` (default) | The port to the newer stable series with `build.sh`, the clock drivers, his Bluetooth patches and the in-tree Wi-Fi driver; his releases are built from it, and PS5 Bazzite Deck builds on it at a pinned commit from v2.5. |
 | | `main` | A mirror of upstream `main`. |
 | | `meower` | The earlier port. PS5 Bazzite Deck built on it up to v2.3. |
 | | other branches | Work in progress. Not for users. |

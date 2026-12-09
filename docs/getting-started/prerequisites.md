@@ -39,6 +39,7 @@ bazzite-bootc-loader is built from the official Linux loader, so the authoritati
 | 5.00, 5.02, 5.10, 5.50 | ✅ | | ✅ | WebKit + umtx2 |
 | 6.00, 6.02, 6.50 | ✅ | | ✅ | Y2JB + Lapse |
 | 7.00, 7.01, 7.20, 7.40, 7.60, 7.61 | ✅ | | ✅ | Y2JB + Lapse |
+| 8.00, 8.20, 8.40, 8.60, 9.00, 9.20, 9.40, 9.60 | ✅ bazzite-bootc-loader from v3.4.7, only a 9.60 devkit tested so far | | ✅ | |
 | 11.00, 11.20, 11.40, 11.60 | ✅ | ✅ | ✅ | Y2JB Relapse / WebKit Relapse |
 | 12.00, 12.02, 12.20, 12.40, 12.60, 12.70 | ✅ | ✅ | ✅ | Y2JB Relapse / WebKit Relapse |
 | 13.00 | ✅ | | ✅ | Y2JB Relapse / WebKit Relapse |
@@ -59,7 +60,8 @@ Linux runs the same on every supported version: there is nothing to gain for Lin
 | Linux only, no M.2 | The lowest version you have; 3.xx is fine |
 | M.2, PS5 games, Linux and FPKG | 4.03 is the community's long-time favourite: full jailbreak support, backports, M.2 drives up to 4 TB |
 | Already on 5.xx to 7.xx | Stay. No downside for Linux |
-| On 8.xx to 10.xx | Update to the 11.xx version you want: Linux and FPKG both work there |
+| On 8.xx or 9.xx | Stay if bazzite-bootc-loader v3.4.7 or newer starts Linux for you (new, report it); otherwise update to the 11.xx version you want |
+| On 10.xx | Update to the 11.xx version you want: Linux and FPKG both work there |
 | Already on 11.xx to 13.xx | Stay. No downside for Linux |
 
 ### Check your firmware

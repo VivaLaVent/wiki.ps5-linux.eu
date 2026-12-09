@@ -14,7 +14,7 @@ ps5-linux is a community project. Core contributors:
 | [theflow](https://github.com/TheOfficialFloW) | ps5-linux-loader, ps5-linux-patches, ps5-linux-tools |
 | [c0w](https://github.com/c0w-ar) | ps5-linux-loader, xHCI Salina driver and btusb fixes, EMC reverse engineering for the fan, LED and buzzer drivers |
 | [resulknad](https://github.com/resulknad) | ps5-linux-image |
-| [rmuxnet](https://github.com/rmuxnet) | PS5 Ethernet driver (`mts`) and its speed and IPv6 fixes, VCN hardware video, `ahci_salina` Blu-ray AHCI driver, LED, buzzer and fan drivers, the hwmon fan curve, `ps5-cpufreq` and `ps5-gpufreq`, the [kernel releases](https://github.com/rmuxnet/ps5-linux-patches-1) with `build.sh` and `install.sh`, [ps5ctl](https://github.com/rmuxnet/ps5ctl), and the [PS5 Linux Guide](https://ps5-linux.com) that parts of this wiki started from |
+| [rmuxnet](https://github.com/rmuxnet) | PS5 Ethernet driver (`mts`) and its speed and IPv6 fixes, VCN hardware video, `ahci_salina` Blu-ray AHCI driver, LED, buzzer and fan drivers, the hwmon fan curve, `ps5-cpufreq` and `ps5-gpufreq`, the kernel releases with `build.sh` and `install.sh`, [ps5ctl](https://github.com/rmuxnet/ps5ctl), and the [PS5 Linux Guide](https://ps5-linux.com) that parts of this wiki started from |
 | [slidybat](https://github.com/slidybat) | Ethernet driver base |
 | [buzzer-re](https://github.com/buzzer-re) | ps5-linux-loader, ps5-linux-mwifiex, systemd services in ps5-linux-tools |
 | [jspavlick](https://github.com/jspavlick) | Fan max-boost mode in ps5-linux-tools |

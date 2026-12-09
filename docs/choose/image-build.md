@@ -58,7 +58,7 @@ Not kernel changes, but an image needs them too: a stable MAC for NetworkManager
 | Repository | What it carries |
 | --- | --- |
 | [ps5-linux/ps5-linux-patches](https://github.com/ps5-linux/ps5-linux-patches) | The official kernel patches, a package per commit: Pro GPU and governor, fan curve, HDMI work, VCN |
-| [rmuxnet/ps5-linux-patches-1](https://github.com/rmuxnet/ps5-linux-patches-1) | The port to the newer stable kernel the image builds on. His default branch has the fan curve on by default, reworked clock drivers, his Bluetooth patches and `build.sh`, see [Kernel setup](/post-install/kernel#what-is-where) |
+| [rmuxnet's ps5-linux-patches-1](https://github.com/VivaLaVent/ps5-linux-patches-rmux) (a copy: his repository was removed from GitHub in November 2026) | The port to the newer stable kernel the image builds on. His default branch has the fan curve on by default, reworked clock drivers, his Bluetooth patches and `build.sh`, see [Kernel setup](/post-install/kernel#what-is-where) |
 | [Slip-Up/ps5-linux-patches](https://github.com/Slip-Up/ps5-linux-patches) | The HDMI work: native FRL, ALLM, modes |
 | [ps5-linux/ps5-linux-mwifiex](https://github.com/ps5-linux/ps5-linux-mwifiex) | The IW620 Wi-Fi driver |
 | [ps5-linux/ps5-linux-image](https://github.com/ps5-linux/ps5-linux-image) | The image builder, including Pro GPU firmware staging |

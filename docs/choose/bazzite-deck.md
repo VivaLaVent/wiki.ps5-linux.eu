@@ -26,6 +26,7 @@ The whole system is one image, built by GitHub Actions like Bazzite itself.
 - Updates download in the background and apply at the next start; a power cut can't leave a half-installed system.
 - The previous version stays on the drive: `sudo bootc rollback` ([Rolling back](/updating/bootc#rolling-back)).
 - Games, settings and files are kept.
+- SELinux and composefs as on Bazzite, from v3.4.7. The first start after updating to it takes a minute or two longer: it labels the drive's files for SELinux once.
 
 Start it with **bazzite-bootc-loader** from the same release ([Which loader](/getting-started/loader#which-loader)); it starts other images too.
 
@@ -39,7 +40,7 @@ It depends on the HDMI chip, the Wi-Fi/Bluetooth chip and the model; `ps5-report
 | --- | :---: | :---: |
 | 1080p, 1440p and 4K at 60 Hz; 1080p at 120 Hz | ✅ | ✅ |
 | 1440p at 100 and 120 Hz; 1080p at 100 Hz | ✅ | ✅ |
-| Other modes the display lists (144 or 165 Hz, ultrawide) | ✅ | ❌ |
+| Other modes the display lists (144 or 165 Hz, ultrawide) | ✅ | 1440p only, from v3.4.7 |
 | 4K at 120 Hz (HDMI 2.1 TV and cable) | ✅ | ✅ from v3.0 |
 | HDR (1080p60, 4K60; VERDE also 1440p120 and 4K120) | ✅ | ✅ from v3.0 |
 | VRR (HDMI VRR or FreeSync) | ✅ | ❌ |
@@ -59,16 +60,17 @@ IW620: if Wi-Fi is missing after a warm reboot, power off and start with the loa
 
 **PS5 Pro:** all 60 compute units, with the Pro's own GPU firmware, which the loader dumps on most system software versions ([PS5 Pro](/troubleshooting/ps5-pro)).
 
-**Controllers, wheels and streaming** (from v2.16):
+**Controllers, wheels and streaming:** every out-of-tree driver Bazzite has, built for the PS5 kernel (from v3.4.7; the first ones from v2.16):
 
 | Device | Driver |
 | --- | --- |
 | Xbox Wireless Adapter | xone (controllers on a cable keep the kernel's driver) |
-| Xbox controllers over Bluetooth | xpadneo |
-| Racing wheels with force feedback | Logitech (new-lg4ff), Thrustmaster (hid-tmff2, T150/TMX), Fanatec |
+| Xbox controllers over Bluetooth | the kernel's own, as on Bazzite (xpadneo up to v3.4.6) |
+| Racing wheels with force feedback | Logitech (new-lg4ff; TrueForce on the G923, G PRO and RS50), Thrustmaster (hid-tmff2, T150/TMX), Fanatec, HORI Truck Control System |
 | GameCube controller adapter | gcadapter-oc |
 | OBS virtual camera | v4l2loopback |
 | Razer devices | openrazer |
+| Virtual CD drives, DisplayLink, Looking Glass, capture cards, laptop and handheld drivers | vhba, evdi, kvmfr, sc0710, system76, ayaneo-platform and the rest of Bazzite's set; most of them never find their hardware on a PS5 |
 
 ## What you need for this image
 
