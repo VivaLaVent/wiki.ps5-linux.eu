@@ -53,7 +53,7 @@ From PS5 Bazzite Deck v3.4.10, on the original PS5 and Slim, by Delta. Under loa
 | `sudo ps5-perf save` | Keeps the current settings for the next starts; `sudo ps5-perf forget` drops them |
 
 :::note[Not tested]
-Oberon is experimental and was tested by its author on one original PS5. If it misbehaves, `sudo ps5-perf mode host-balanced` and `sudo ps5-perf save` switch it off; send a `ps5-report`.
+Oberon is experimental and was tested by its author on one original PS5. If it misbehaves, `sudo ps5-perf mode host-balanced` and `sudo ps5-perf save` switch it off; send a `ps5-report`. On one original PS5, VRR at 4K120 only worked after switching the mode once after a start: `sudo ps5-perf mode host-performance`, then `sudo ps5-perf mode universal` ([#147](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/147)).
 :::
 
 ## 40 CU unlock {#40-cu-unlock}
