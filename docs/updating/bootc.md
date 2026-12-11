@@ -99,8 +99,10 @@ From v3.4.10. `bootc` isn't available in the emergency shell, so when a start en
 2. The second in a row starts the previous version instead, straight away or after a restart to the PS5 (run the loader once more).
 3. Once that version is running it becomes the default, as after `sudo bootc rollback`, and updates arrive as usual. `sudo bootc upgrade` fetches the newer version again when you want to retry it.
 
+A previous version older than v3.4.10 (v3.4.5, for instance) doesn't do step 3. The console keeps starting it, also after later updates, until you finish there as `ps5-auto-rollback.txt` on the boot partition says: `sudo bootc rollback`, delete `/boot/efi/path-override.txt`, copy `/boot/efi/cmdline.txt.bak` over `/boot/efi/cmdline.txt`, then `sudo ps5-bootc-sync`.
+
 It needs the boot USB drive plugged in and one previous version on it (`ls /boot/efi/ostree` shows one folder), and it leaves a rollback you set up by hand alone. If the previous version ends in the emergency shell too, the update isn't the cause: the rollback is undone, see [what the lines mean](/troubleshooting/error-messages#ps5-rollback).
 
 :::note[Not tested]
-The automatic rollback is new in the v3.4.10 pre-release and hasn't been confirmed on a console yet.
+The automatic rollback is new in v3.4.10 and hasn't been confirmed on a console yet.
 :::

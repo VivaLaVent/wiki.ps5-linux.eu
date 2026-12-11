@@ -25,12 +25,13 @@ The Pro has its own GPU ("Viola", 60 compute units) and a MediaTek MT7925 Wi-Fi/
 
 The Pro's GPU needs eight `viola_*.bin` files, which the loader dumps from the PS5 OS at every start. Only a loader that knows your system software does:
 
-| Pro firmware | Official loader (`main`), bazzite-bootc-loader up to v2.5.1 | soniciso1's loader, bazzite-bootc-loader from v2.6.1 |
+| Pro firmware | Official loader before 28 November, bazzite-bootc-loader up to v2.5.1 | Official loader (`main`), soniciso1's loader, bazzite-bootc-loader from v2.6.1 |
 | --- | --- | --- |
 | 11.00, 11.20, 11.40 | No | Yes |
 | 11.60 | Yes | Yes |
 | 12.00, 12.02, 12.40, 12.70 | No | Yes |
-| 12.20, 12.60 | No | No |
+| 12.20 | No | Official loader (`main`) and bazzite-bootc-loader from v3.4.11, not confirmed on a console |
+| 12.60 | No | No |
 | 13.00 | Yes (since 14 November) | bazzite-bootc-loader from v2.16 |
 | 13.20, 13.60 | Yes | Yes |
 | 13.40, 13.42 | No | Yes |

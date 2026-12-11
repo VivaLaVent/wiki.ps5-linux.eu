@@ -17,14 +17,14 @@ All three start Linux from the USB drive the same way: they read `bzImage`, `ini
 
 | Loader | What it is | Pick it when |
 | --- | --- | --- |
-| **bazzite-bootc-loader**, on every [PS5 Bazzite Deck release](https://github.com/VivaLaVent/ps5-bazzite-deck/releases) | From v2.6.1: soniciso1's loader below, built for each release, plus `path-override.txt` for `cmdline.txt` and `vram.txt` (used for a [manual rollback](/updating/bootc#rolling-back)). From v2.13 it also hands Linux what it dumps (the Pro's GPU firmware, the Wi-Fi firmware, the PS5's Bluetooth pairings) in the initrd, so they arrive on the first start, also without a USB drive. Up to v2.5.1 it was built from the official loader. | You run PS5 Bazzite Deck. It starts every other image too. |
-| [soniciso1/ps5-linux-loader](https://github.com/soniciso1/ps5-linux-loader/releases) | The official loader plus offsets for more firmware versions, including the Pro's GPU firmware dump on most Pro firmware versions, see [GPU firmware](/troubleshooting/ps5-pro#gpu-firmware). | Any other image, especially on a PS5 Pro. |
+| **bazzite-bootc-loader**, on every [PS5 Bazzite Deck release](https://github.com/VivaLaVent/ps5-bazzite-deck/releases) | From v3.4.11: the official loader, built for each release, plus `path-override.txt` for `cmdline.txt` and `vram.txt` (used for a [manual rollback](/updating/bootc#rolling-back)). From v2.13 it also hands Linux what it dumps (the Pro's GPU firmware, the Wi-Fi firmware, the PS5's Bluetooth pairings) in the initrd, so they arrive on the first start, also without a USB drive. From v2.6.1 to v3.4.10 it was built from soniciso1's loader below, up to v2.5.1 from the official loader. | You run PS5 Bazzite Deck. It starts every other image too. |
+| [soniciso1/ps5-linux-loader](https://github.com/soniciso1/ps5-linux-loader/releases) | The official loader plus offsets for more firmware versions, including the Pro's GPU firmware dump on most Pro firmware versions, see [GPU firmware](/troubleshooting/ps5-pro#gpu-firmware). | Any other image. On a PS5 Pro, not a build from `2b6c410` or newer, see the warning below. |
 | [rmuxwashere/ps5-linux-loader](https://github.com/rmuxwashere/ps5-linux-loader/releases) | An earlier fork of the official loader; its fixes have gone upstream. It doesn't dump the Pro's GPU firmware. | Only if a newer loader doesn't start on your console. |
 
 Download the `.elf` and its `.sha256` file. For PS5 Bazzite Deck, take `bazzite-bootc-loader-vX.Y.elf` from the same release as your image.
 
 :::warning[bazzite-bootc-loader v3.4.7, v3.4.8 and v3.4.9]
-These three were built from a newer commit of soniciso1's loader (`2b6c410`, where its `main` branch is now) that gives the PS5 Pro's DDR5 to Linux as extra RAM. The console keeps using that memory: files were corrupted on a Pro on 13.60, and a Slim on 11.20 didn't start. Replace it with the loader of v3.4.10 or newer, which is the one of v3.4.6 again, then run `sudo ostree fsck` and verify your games in Steam.
+These three were built from a newer commit of soniciso1's loader (`2b6c410`, where its `main` branch is now) that gives the PS5 Pro's DDR5 to Linux as extra RAM. The console keeps using that memory: files were corrupted on a Pro on 13.60, and a Slim on 11.20 didn't start. Replace it with the loader of v3.4.10 or newer, then run `sudo ostree fsck` and verify your games in Steam. v3.4.10 has the loader of v3.4.6 again; from v3.4.11 it is built from the official loader, which keeps that memory reserved.
 :::
 
 :::tip[PS5 Pro]
