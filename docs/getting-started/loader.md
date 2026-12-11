@@ -23,6 +23,10 @@ All three start Linux from the USB drive the same way: they read `bzImage`, `ini
 
 Download the `.elf` and its `.sha256` file. For PS5 Bazzite Deck, take `bazzite-bootc-loader-vX.Y.elf` from the same release as your image.
 
+:::warning[bazzite-bootc-loader v3.4.7, v3.4.8 and v3.4.9]
+These three were built from a newer commit of soniciso1's loader (`2b6c410`, where its `main` branch is now) that gives the PS5 Pro's DDR5 to Linux as extra RAM. The console keeps using that memory: files were corrupted on a Pro on 13.60, and a Slim on 11.20 didn't start. Replace it with the loader of v3.4.10 or newer, which is the one of v3.4.6 again, then run `sudo ostree fsck` and verify your games in Steam.
+:::
+
 :::tip[PS5 Pro]
 Without the GPU firmware dump, the Pro runs as a base PS5 with 36 compute units instead of 60. The dump depends on the Pro's firmware version, see [PS5 Pro](/troubleshooting/ps5-pro#gpu-firmware).
 :::

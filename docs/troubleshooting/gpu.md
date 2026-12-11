@@ -14,7 +14,7 @@ Clocks, compute units, VRAM and hardware video on the original PS5 and the Slim.
 
 | Problem | Do this |
 | --- | --- |
-| Micro-stutter | Remove `idle=halt` from `cmdline.txt` |
+| Micro-stutter | Remove `idle=halt` from `cmdline.txt` (PS5 Bazzite Deck from v3.4.10 no longer sets it) |
 | Game crashes after a long session, RAM nearly full | Less VRAM: 5 GB, see [VRAM](#vram) |
 | A game needs Mesh shaders or "DirectX 12 Ultimate" (original PS5, Slim) | PS5 Bazzite Deck from v3.0: on by default, see [Mesh shaders](#mesh-shaders). v2.14 to v2.16: `ps5-directmesh %command%` in its launch options |
 | No picture on a distro of your own | `options amdgpu dpm=0 gpu_recovery=0` in `/etc/modprobe.d/ps5-amdgpu.conf`; every working image ships it |
@@ -33,12 +33,28 @@ Clocks, compute units, VRAM and hardware video on the original PS5 and the Slim.
 
 | Kernel | Clocks | What to do |
 | --- | --- | --- |
-| PS5 Bazzite Deck | GPU governor; CPU boost through `ps5-perf` | Nothing, on by default |
+| PS5 Bazzite Deck | GPU governor; CPU boost through `ps5-perf`. From v3.4.10 on the original PS5 and Slim: [Oberon](#oberon) | Nothing, on by default |
 | [rmuxnet's kernel](/post-install/kernel#install-rmuxnets-release) | `ps5-cpufreq` and `ps5-gpufreq` follow the load | CPU boost: `echo 1 \| sudo tee /sys/devices/system/cpu/cpufreq/boost`. Don't use `ps5_control --boost` here |
 | Upstream packages | GPU governor; CPU at 3.2 GHz | `sudo ./ps5_control --boost on` from [ps5-linux-tools](https://github.com/ps5-linux/ps5-linux-tools) |
 | Older upstream kernels | Fixed at the firmware's clocks | `sudo ./ps5_control --fan on && sudo ./ps5_control --boost on`; `sudo ./install.sh` applies both at every start |
 
 The GPU governor runs 500 to 2,230 MHz (2,350 on the Pro) and slows down at 85 °C: `ps5_gpufreq.temp_limit=<50-95>` in `cmdline.txt`. The current clock is `cur_freq` under `/sys/class/devfreq/`.
+
+### Oberon {#oberon}
+
+From PS5 Bazzite Deck v3.4.10, on the original PS5 and Slim, by Delta. Under load the PS5's own firmware drives the CPU and GPU clocks, within the console's stock graphics power limit of 173 W; at idle Linux takes them back and the console draws less. Earlier versions ran without that limit, so the most demanding games can be slightly slower, with less heat and fan noise. The Pro keeps its own boost.
+
+| Command | What it does |
+| --- | --- |
+| `sudo ps5-perf status` | The mode, who drives the clocks, the power limit and the fan duty |
+| `sudo ps5-perf mode universal` | Oberon (default) |
+| `sudo ps5-perf mode host-balanced` | Linux's usual governors instead; `host-performance` for the performance governors |
+| `sudo ps5-perf gpu-watts 173` | The graphics power limit, 60 to 225 W. Above 173 W adds heat and is at your own risk |
+| `sudo ps5-perf save` | Keeps the current settings for the next starts; `sudo ps5-perf forget` drops them |
+
+:::note[Not tested]
+Oberon is experimental and was tested by its author on one original PS5. If it misbehaves, `sudo ps5-perf mode host-balanced` and `sudo ps5-perf save` switch it off; send a `ps5-report`.
+:::
 
 ## 40 CU unlock {#40-cu-unlock}
 
@@ -108,7 +124,7 @@ From PS5 Bazzite Deck v3.4, by Delta. The display can only show an unbroken bloc
 
 ## Performance tips {#performance-tips}
 
-- **Micro-stutter:** remove `idle=halt` from `cmdline.txt`.
+- **Micro-stutter:** remove `idle=halt` from `cmdline.txt`. PS5 Bazzite Deck from v3.4.10 no longer sets it.
 - **High-resolution timers** are on from PS5 Bazzite Deck v3.4.3 (`tsc=nowatchdog`, by Delta). Linux otherwise can't time short waits precisely on the PS5; Delta measured Elden Ring going from 39 to 47 fps. Back to the old timers: `sudo rpm-ostree kargs --delete=tsc=nowatchdog`.
 - **Glitches in one game:** `RADV_DEBUG=nohiz %command%` in that game's launch options only; it costs performance.
 - The [AMD BC-250 documentation](https://elektricm.github.io/amd-bc250-docs/) covers the same GPU. Its VRAM section doesn't apply to the PS5.

@@ -60,6 +60,18 @@ Then start with the loader and update: v2.13 and newer handle this themselves.
 
 Harmless. The loader carries on and Linux boots; look elsewhere if the boot fails.
 
+### Emergency shell with `ps5-rollback:` lines {#ps5-rollback}
+
+PS5 Bazzite Deck from v3.4.10 writes these when a start ends in the emergency shell, see [Automatic rollback](/updating/bootc#automatic-rollback).
+
+| Line | What to do |
+| --- | --- |
+| `this start failed. If the next one fails too, the previous version is started automatically` | Power off and start with the loader again |
+| `starts in a row failed: going back to the previous version` | Nothing. If the console restarts to the PS5, run the loader again |
+| `the previous version did not start either` | The update isn't the cause. On an M.2 install the partition table may be gone: follow [M.2 recovery](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/docs/m2-recovery.md). Otherwise check the drive and its cable |
+| `No automatic rollback: ... previous versions on the boot partition` | It only chooses when there is exactly one. From a PC, follow `ROLLBACK.txt` on the boot partition |
+| `a manual rollback is in place (path-override.txt), leaving it alone` | Your own `path-override.txt` is in charge: finish or remove it as `ROLLBACK.txt` describes |
+
 ### Emergency shell: `/dev/disk/by-label/bazzite-deck does not exist` {#emergency-shell}
 
 PS5 Bazzite Deck stops in an emergency shell with `/dev/disk/by-label/bazzite-deck does not exist` or `Not all disks have been found`: the system partition wasn't found. Drives flashed with Rufus showed this; check the image's checksum and flash it again with balenaEtcher, see [Flash the image](/installation/flash#check-the-download).

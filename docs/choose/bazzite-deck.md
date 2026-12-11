@@ -24,7 +24,7 @@ Use the release marked **Latest**; **Pre-release** builds are for testing. `sudo
 The whole system is one image, built by GitHub Actions like Bazzite itself.
 
 - Updates download in the background and apply at the next start; a power cut can't leave a half-installed system.
-- The previous version stays on the drive: `sudo bootc rollback` ([Rolling back](/updating/bootc#rolling-back)).
+- The previous version stays on the drive: `sudo bootc rollback` ([Rolling back](/updating/bootc#rolling-back)). From v3.4.10 the console goes back by itself after two starts in a row that end in the emergency shell.
 - Games, settings and files are kept.
 - SELinux and composefs as on Bazzite, from v3.4.7. The first start after updating to it takes a minute or two longer: it labels the drive's files for SELinux once.
 

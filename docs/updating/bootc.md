@@ -90,3 +90,17 @@ The previous version stays on the drive after every update. To go back to it:
 Running `sudo bootc rollback` again, then powering off, takes you forward to the newer version.
 
 The loader doesn't need to know about rollbacks: at every shutdown, `ps5-bootc-sync` puts the version that starts next on the boot partition as `bzImage`, `initrd.img` and `cmdline.txt`, and keeps the previous version's kernel under `ostree/<id>/`. `ROLLBACK.txt` on the boot partition names both, and describes how to start the previous version from a PC if a new version doesn't start at all. That manual rollback **needs bazzite-bootc-loader**: it uses `path-override.txt`, and only this loader applies it to `cmdline.txt` and `vram.txt` as well as to the kernel and initrd. Another loader would start the previous kernel with the new version's `cmdline.txt`.
+
+### Automatic rollback {#automatic-rollback}
+
+From v3.4.10. `bootc` isn't available in the emergency shell, so when a start ends there the console goes back by itself:
+
+1. The first such start only notes it: a `ps5-rollback:` line says that the next failed start goes back. Power off and start with the loader again.
+2. The second in a row starts the previous version instead, straight away or after a restart to the PS5 (run the loader once more).
+3. Once that version is running it becomes the default, as after `sudo bootc rollback`, and updates arrive as usual. `sudo bootc upgrade` fetches the newer version again when you want to retry it.
+
+It needs the boot USB drive plugged in and one previous version on it (`ls /boot/efi/ostree` shows one folder), and it leaves a rollback you set up by hand alone. If the previous version ends in the emergency shell too, the update isn't the cause: the rollback is undone, see [what the lines mean](/troubleshooting/error-messages#ps5-rollback).
+
+:::note[Not tested]
+The automatic rollback is new in the v3.4.10 pre-release and hasn't been confirmed on a console yet.
+:::
