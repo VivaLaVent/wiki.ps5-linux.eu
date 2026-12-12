@@ -27,6 +27,10 @@ Download the `.elf` and its `.sha256` file. For PS5 Bazzite Deck, take `bazzite-
 These three were built from a newer commit of soniciso1's loader (`2b6c410`, where its `main` branch is now) that gives the PS5 Pro's DDR5 to Linux as extra RAM. The console keeps using that memory: files were corrupted on a Pro on 13.60, and a Slim on 11.20 didn't start. Replace it with the loader of v3.4.10 or newer, then run `sudo ostree fsck` and verify your games in Steam. v3.4.10 has the loader of v3.4.6 again; from v3.4.11 it is built from the official loader, which keeps that memory reserved.
 :::
 
+:::warning[bazzite-bootc-loader v3.4.11 to v3.5.1 on a PS5 Slim]
+On a PS5 Slim on 10.01 this loader doesn't start Linux: after rest mode the light stays blue ([#151](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/151)). The one from the [v3.4.5 release](https://github.com/VivaLaVent/ps5-bazzite-deck/releases/tag/v3.4.5) does, and starts every newer version. In a `ps5_autoloader` folder, rename it to `loader-v3.4.5.elf` and put that name in `autoload.txt`: each start of Linux replaces a file named `bazzite-bootc-loader...` there with the release's own.
+:::
+
 :::tip[PS5 Pro]
 Without the GPU firmware dump, the Pro runs as a base PS5 with 36 compute units instead of 60. The dump depends on the Pro's firmware version, see [PS5 Pro](/troubleshooting/ps5-pro#gpu-firmware).
 :::

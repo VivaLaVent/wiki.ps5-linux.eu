@@ -39,7 +39,7 @@ bazzite-bootc-loader is built from the official Linux loader, so the authoritati
 | 5.00, 5.02, 5.10, 5.50 | ✅ | | ✅ | WebKit + umtx2 |
 | 6.00, 6.02, 6.50 | ✅ | | ✅ | Y2JB + Lapse |
 | 7.00, 7.01, 7.20, 7.40, 7.60, 7.61 | ✅ | | ✅ | Y2JB + Lapse |
-| 10.01 | ✅ confirmed on an original PS5 (PS5 Bazzite Deck v3.4.5); other 10.xx versions: see the official README | | ✅ | |
+| 10.01 | ✅ confirmed on an original PS5 (PS5 Bazzite Deck v3.4.5); a Slim starts only with the loader of v3.4.5 for now ([#151](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/151)); other 10.xx versions: see the official README | | ✅ | |
 | 11.00, 11.20, 11.40, 11.60 | ✅ | ✅ | ✅ | Y2JB Relapse / WebKit Relapse |
 | 12.00, 12.02, 12.20, 12.40, 12.60, 12.70 | ✅ | ✅ | ✅ | Y2JB Relapse / WebKit Relapse |
 | 13.00 | ✅ | | ✅ | Y2JB Relapse / WebKit Relapse |
@@ -61,7 +61,7 @@ Linux runs the same on every supported version: there is nothing to gain for Lin
 | M.2, PS5 games, Linux and FPKG | 4.03 is the community's long-time favourite: full jailbreak support, backports, M.2 drives up to 4 TB |
 | Already on 5.xx to 7.xx | Stay. No downside for Linux |
 | On 8.xx or 9.xx | Update to the 11.xx version you want: Linux and FPKG both work there |
-| On 10.xx | 10.01 starts Linux; if yours doesn't, update to the 11.xx version you want |
+| On 10.xx | 10.01 starts Linux (a Slim with the loader of v3.4.5 for now, see [Which loader](/getting-started/loader#which-loader)); if yours doesn't, update to the 11.xx version you want |
 | Already on 11.xx to 13.xx | Stay. No downside for Linux |
 
 ### Check your firmware
