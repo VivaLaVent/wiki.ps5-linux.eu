@@ -61,7 +61,31 @@ With the system on the M.2, the loader can also take its files from the PS5's ow
 
 3. **Start with `bazzite-bootc-loader` v2.13 or newer, without the USB drive.** Older loaders don't hand Linux the Wi-Fi firmware, Bluetooth pairings and PS5 Pro GPU firmware in this setup.
 
-**Updating:** the files in `/data/PS5/Linux/` belong to the version you copied them from. Start once with the USB drive plugged in, run `sudo bootc upgrade`, power off, and copy the four files again (step 2). Starting the old files against an updated system ends in an emergency shell.
+**Updating:** the files in `/data/PS5/Linux/` belong to the version you copied them from, so copy them again after every update, before the next start. Starting the old files against an updated system ends in an emergency shell.
+
+- **With the USB drive:** start once with it plugged in, run `sudo bootc upgrade`, power off, and copy the four files again (step 2).
+- **Without it:**
+
+  1. Download the update and write it to `/boot` now instead of at power-off:
+
+     ```bash
+     sudo bootc upgrade
+     sudo mount -o remount,rw /sysroot
+     sudo mount -o remount,rw /boot
+     sudo systemctl stop ostree-finalize-staged.service
+     ```
+
+  2. Put the new loader files in a folder and check them:
+
+     ```bash
+     mkdir -p ~/ps5-boot && sudo ps5-bootc-sync --esp ~/ps5-boot
+     grep -o 'ostree=[^ ]*' ~/ps5-boot/cmdline.txt /proc/cmdline
+     ```
+
+     The two `ostree=` paths differ when the files are the new version's. If you added options to `cmdline.txt` yourself, add them to `~/ps5-boot/cmdline.txt` too.
+
+  3. Copy `bzImage`, `initrd.img` and `cmdline.txt` from `~/ps5-boot` to a PC (scp, WinSCP or another SFTP client), power off with `sudo poweroff`, and put them into `/data/PS5/Linux/` with an FTP payload, replacing the old ones. `vram.txt` stays.
+  4. Start with the loader as usual.
 
 | Problem | Do this |
 | --- | --- |
