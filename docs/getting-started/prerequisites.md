@@ -39,7 +39,7 @@ bazzite-bootc-loader is built from the official Linux loader, so the authoritati
 | 5.00, 5.02, 5.10, 5.50 | ✅ | | ✅ | WebKit + umtx2 |
 | 6.00, 6.02, 6.50 | ✅ | | ✅ | Y2JB + Lapse |
 | 7.00, 7.01, 7.20, 7.40, 7.60, 7.61 | ✅ | | ✅ | Y2JB + Lapse |
-| 10.01 | ✅ confirmed on an original PS5 (PS5 Bazzite Deck v3.4.5); a Slim starts only with the loader of v3.4.5 for now ([#151](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/151)); other 10.xx versions: see the official README | | ✅ | |
+| 10.01 | ✅ confirmed on an original PS5 (PS5 Bazzite Deck v3.4.5) and a Slim (the v3.5.4 loader); other 10.xx versions: see the official README | | ✅ | |
 | 11.00, 11.20, 11.40, 11.60 | ✅ | ✅ | ✅ | Y2JB Relapse / WebKit Relapse |
 | 12.00, 12.02, 12.20, 12.40, 12.60, 12.70 | ✅ | ✅ | ✅ | Y2JB Relapse / WebKit Relapse |
 | 13.00 | ✅ | | ✅ | Y2JB Relapse / WebKit Relapse |
