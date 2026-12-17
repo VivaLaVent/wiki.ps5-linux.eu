@@ -134,7 +134,8 @@ The exact line is on the page for your image ([PS5 Bazzite Deck](/post-install/b
 | Game Mode | `lsm=landlock,lockdown,yama,integrity,apparmor,bpf` | Turns on the BPF LSM that Game Mode needs, on a kernel built without `bpf` in `CONFIG_LSM`. PS5 Bazzite Deck has it built in | all | [Kernel setup](/post-install/kernel#build-a-kernel-for-bazzite-game-mode) |
 | USB and storage | `usb-storage.quirks=xxxx:yyyy:u` | Turns off UAS for one USB drive (`xxxx:yyyy` from `lsusb`): for SSDs or enclosures that disconnect or freeze | all | [Storage and USB](/troubleshooting/storage) |
 | USB and storage | `rootwait rootdelay=60` | Waits up to 60 seconds for a slow USB drive | all | [Storage and USB](/troubleshooting/storage) |
-| USB and storage | `usbcore.autosuspend=-1` | Stops USB devices from sleeping; already the default on PS5 Bazzite Deck | all | [Storage and USB](/troubleshooting/storage) |
+| USB and storage | `usbcore.autosuspend=-1` | Stops USB devices from sleeping; already the kernel's default on PS5 Bazzite Deck. From v3.5.11, devices on the APU's USB controllers sleep after 2 seconds anyway ([#200](https://github.com/VivaLaVent/ps5-bazzite-deck/pull/200)) | all | [Storage and USB](/troubleshooting/storage) |
+| USB and storage | `xhci_pci.ps5_ariel_lpm=0` | From v3.5.11: turns off the USB 3 link power states on the APU's USB controllers. Try it when a USB device lags, drops out or doesn't come back | Deck | [Storage and USB](/troubleshooting/storage) |
 | Bluetooth | `btusb.ps5_tx_ep=<n>` | Bluetooth send endpoint on the Slim's MediaTek chip | Deck, rmuxnet's | [Bluetooth](/troubleshooting/bluetooth#mediatek-on-the-slim) |
 | Bluetooth | `btusb.ps5_ep_resync=1` | PS5 Pro: resyncs the Bluetooth endpoints after the firmware setup | rmuxnet's | [Bluetooth](/troubleshooting/bluetooth#mediatek-on-the-pro) |
 

@@ -39,4 +39,4 @@ Two drives: `usb-storage.quirks=xxxx:yyyy:u,aaaa:bbbb:u`.
 rootwait rootdelay=60 usbcore.autosuspend=-1
 ```
 
-It waits up to 60 seconds for the drive and keeps USB devices from going to sleep. PS5 Bazzite Deck sets `usbcore.autosuspend=-1` itself from v2.10.
+It waits up to 60 seconds for the drive and keeps USB devices from going to sleep. PS5 Bazzite Deck's kernel has `usbcore.autosuspend=-1` as its default. From v3.5.11, devices on the APU's USB controllers sleep after 2 seconds anyway ([#200](https://github.com/VivaLaVent/ps5-bazzite-deck/pull/200)); if the drive you start from drops out since then, report it with `ps5-report`.
