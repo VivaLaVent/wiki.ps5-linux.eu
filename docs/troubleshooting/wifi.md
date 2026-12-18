@@ -14,7 +14,7 @@ applies_to: all
 | --- | --- |
 | No Wi-Fi device on an original PS5 | The IW620 needs its own driver, see [The IW620 driver](#install) |
 | No Wi-Fi after a kernel update | Run `sudo ./install.sh` again, see [After a kernel update](#after-a-kernel-update) |
-| No Wi-Fi since v3.5.10 on system software below 7.xx (seen on 4.50 and 5.50), original PS5 | Fixed from v3.5.12 ([#206](https://github.com/VivaLaVent/ps5-bazzite-deck/pull/206)). Until then: a network cable, or `sudo bootc rollback` and a power off to go back to the version before |
+| No Wi-Fi since v3.5.10 with the IW620 (original PS5, some Slims), seen on system software below 7.xx | Update to v3.5.12 ([#206](https://github.com/VivaLaVent/ps5-bazzite-deck/pull/206)) over a network cable, or first `sudo bootc rollback` and a power off |
 | No Wi-Fi after a warm reboot | Power off and start with the loader. PS5 Bazzite Deck repairs it by itself from v2.8 |
 | Bazzite: no networks listed | Remove `/etc/NetworkManager/conf.d/iwd.conf`, then `sudo systemctl restart NetworkManager` <a id="bazzite-no-wi-fi-networks"></a> |
 | A hidden network doesn't show up | `ext_scan=2` on the `options moal` line; the default in current drivers and PS5 Bazzite Deck from v2.8 |
