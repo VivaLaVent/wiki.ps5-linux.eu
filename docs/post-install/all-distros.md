@@ -88,8 +88,16 @@ Swap helps the **system** when normal RAM is full: browsers, launchers, shader c
 
 What this wiki does **not** claim is that swap raises the GPU memory ceiling. The ceiling only involves `vram.txt` and the remaining RAM. If a game crashes with `Not enough memory for command submission`, change `ttm.pages_limit`; adding swap is not the documented fix. A different error under memory pressure, `Failed to pin framebuffer: -ENOMEM`, has gone away for one user after adding more zram; that is a lead, not a confirmed fix.
 
-:::note[Not tested]
-How the GPU driver behaves when the whole system is deep into swap has not been documented on the PS5 yet. If you test it, share your results on [Discord](https://discord.gg/ps5linux).
+:::note[One measurement]
+On an original PS5 booting PS5 Bazzite Deck from a USB drive, a heavy emulator filled the default zram (half the RAM, zstd) after about 20 minutes; pages then went to the swap file on the USB drive and the game stalled for up to 1.4 s. With zram as large as the RAM and lz4, the same run used no disk swap for 84 minutes ([#214](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/214)). To try it, create `/etc/systemd/zram-generator.conf.d/90-ps5.conf` with:
+
+```ini
+[zram0]
+zram-size = ram
+compression-algorithm = lz4
+```
+
+and restart. Delete the file to go back. Other workloads have not been measured.
 :::
 
 ### Choosing where swap lives
