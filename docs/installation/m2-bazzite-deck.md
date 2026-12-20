@@ -61,10 +61,10 @@ With the system on the M.2, the loader can also take its files from the PS5's ow
 
 3. **Start with `bazzite-bootc-loader` v2.13 or newer, without the USB drive.** Older loaders don't hand Linux the Wi-Fi firmware, Bluetooth pairings and PS5 Pro GPU firmware in this setup.
 
-**Updating:** the files in `/data/PS5/Linux/` belong to the version you copied them from, so copy them again after every update, before the next start. Starting the old files against an updated system ends in an emergency shell.
+**Updating:** the files in `/data/PS5/Linux/` belong to the version you copied them from, so copy them again after every update and every `sudo bootc rollback`, before the next start. Both change the `ostree=` path in `cmdline.txt`; starting the old files then ends in an emergency shell.
 
 - **With the USB drive:** start once with it plugged in, run `sudo bootc upgrade`, power off, and copy the four files again (step 2).
-- **Without it:**
+- **Without it:** after `sudo bootc rollback`, start at step 2; after an update, at step 1.
 
   1. Download the update and write it to `/boot` now instead of at power-off:
 
