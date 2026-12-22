@@ -15,6 +15,7 @@ The Pro has its own GPU ("Viola", 60 compute units) and a MediaTek MT7925 Wi-Fi/
 | Problem | Do this |
 | --- | --- |
 | 36 compute units instead of 60 | PS5 Bazzite Deck from v2.13: start with the loader from the same release. Other images: after every update, start Linux **twice**. Still 36: your loader doesn't dump the firmware for your system software, see [GPU firmware](#gpu-firmware) |
+| No Bluetooth on PS5 Bazzite Deck since v3.5.17 | Update to v3.5.19 or later; see [Bluetooth](/troubleshooting/bluetooth#bluetooth-problems) |
 | Black screen in a game, SSH still works (`ring gfx_0.0.0 timeout`, `GPU Recovery Failed`) | A GPU fault isn't recovered on a Pro: [restart over SSH](#starting-linux-fails-on-the-pro). On PS5 Bazzite Deck v2.1.6 to v2.5.1, update |
 | Orange light, then the PS5 OS starts instead of Linux | Rest mode was refused, see [Error messages](/troubleshooting/error-messages#rest-mode-error-back-to-the-ps5-login-screen) |
 | Game crashes after a long session | Less VRAM: 5 GB, see [VRAM](/troubleshooting/gpu#vram) |
