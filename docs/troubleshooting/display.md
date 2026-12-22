@@ -25,7 +25,7 @@ Modes, black screens, 4K120, VRR and HDR. Performance once there is a picture is
 | Black after every change of resolution or refresh rate, until a cold start (FLAVA3) | Not fixed yet ([#97](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/97)). Start in the mode you want; report with `ps5-report` |
 | Black at the start now and then, fine at the next start | Start again with the loader. PS5 Bazzite Deck v3.4.3 has a kernel fix for it (by Delta) |
 | TV dark at every mode after trying 4K120 | Unplug the TV's power for a minute, then start the console |
-| A square of coloured noise stays on the screen in Game Mode, after switching from the desktop | Update to v3.5.18 or newer (not confirmed on a console yet). On older versions, restart into Game Mode instead of using **Return to Gaming Mode** ([#201](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/201)) |
+| A square of coloured noise stays on the screen in Game Mode, after switching from the desktop | Update to v3.5.18 or newer: gone on two original PS5s. On older versions, restart into Game Mode instead of using **Return to Gaming Mode** ([#201](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/201)) |
 | 4K60 missing, or only as 4:2:0 | [4K60 only as 4:2:0](#4k60-only-420) |
 | Black screen in a game on a PS5 Pro | [PS5 Pro](/troubleshooting/ps5-pro#other-problems-on-the-pro) |
 
