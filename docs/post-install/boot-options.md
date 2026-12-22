@@ -139,7 +139,13 @@ The exact line is on the page for your image ([PS5 Bazzite Deck](/post-install/b
 | USB and storage | `rootwait rootdelay=60` | Waits up to 60 seconds for a slow USB drive | all | [Storage and USB](/troubleshooting/storage) |
 | USB and storage | `usbcore.autosuspend=-1` | Stops USB devices from sleeping; already the kernel's default on PS5 Bazzite Deck. From v3.5.11, devices on the APU's USB controllers sleep after 2 seconds anyway ([#200](https://github.com/VivaLaVent/ps5-bazzite-deck/pull/200)) | all | [Storage and USB](/troubleshooting/storage) |
 | USB and storage | `xhci_pci.ps5_ariel_lpm=0` | From v3.5.11: turns off the USB 3 link power states on the APU's USB controllers. Try it when a USB device lags, drops out or doesn't come back | Deck | [Storage and USB](/troubleshooting/storage) |
+| CPU and power | `processor.ps5_c2=0` | Idle CPU cores no longer switch off (C2). Try it when the console hangs, stutters or loses sound or Wi-Fi. C2 is on from v3.5.15 on the original PS5 and the Slim, from v3.5.17 on the Pro | Deck |  |
+| CPU and power | `ps5_cpufreq.core_rank=0` | From v3.5.12: busy programs no longer go to cores 1 to 7 first. The console runs core 0 slower than the others | Deck |  |
+| CPU and power | `ps5.pcie_policy=0` | From v3.5.16: Linux's own PCIe settings for the devices behind the southbridge (Ethernet, disc drive, USB, Wi-Fi, M.2) instead of the PS5 system's | Deck |  |
+| Network | `mts.recovery=0` | From v3.5.17: a failed Ethernet chip is no longer reset and started again | Deck | [Ethernet](/troubleshooting/ethernet) |
 | Bluetooth | `btusb.ps5_tx_ep=<n>` | Bluetooth send endpoint on the Slim's MediaTek chip | Deck, rmuxnet's | [Bluetooth](/troubleshooting/bluetooth#mediatek-on-the-slim) |
+| Bluetooth | `btusb.ps5_page_scan=0` | From v3.5.17: Linux listens for a paired controller all the time, so it connects on the first press of PS. `0` goes back to listening now and then. The Pro never listens all the time from v3.5.19 on | Deck | [Bluetooth](/troubleshooting/bluetooth) |
+| Bluetooth | `xhci_hcd.salina_poll=<0,1>` | From v3.5.17: `1` also checks the internal Bluetooth controller's USB host every millisecond, as up to v3.5.16. From v3.5.19 that is the default on the Pro, and `0` everywhere else | Deck | [Bluetooth](/troubleshooting/bluetooth#mediatek-on-the-pro) |
 | Bluetooth | `btusb.ps5_ep_resync=1` | PS5 Pro: resyncs the Bluetooth endpoints after the firmware setup | rmuxnet's | [Bluetooth](/troubleshooting/bluetooth#mediatek-on-the-pro) |
 
 On upstream kernels, `/sys/module/hdmi/parameters/` also shows read-only state: `frl_rate`, `frl_rate_max`, `frl_failed` (write `N` to try FRL again), `allm_sink`, `allm_active` and `recovery_status`.

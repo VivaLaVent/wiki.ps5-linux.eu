@@ -17,6 +17,7 @@ Fixes for controllers that don't pair, connect or stay connected. Pairing itself
 | --- | --- |
 | DualSense over Bluetooth: late or ghost inputs in Proton games | Bazzite Portal → Troubleshoot → switch **InputPlumber** off |
 | No adapter | `bluetoothctl show` should list a controller with `Powered: yes`. After a warm reboot: power off and start with the loader |
+| PS5 Pro: no Bluetooth since v3.5.17 | Update to v3.5.19 or later, which starts the Pro's chip the way v3.5.16 did (not confirmed on a Pro yet). Still none: `sudo bootc rollback`, power off, start with the loader, and report it with `ps5-report` from the start without Bluetooth |
 | Controller paired in the PS5 OS doesn't connect, or `Refusing connection … unknown device` repeats | [Controller refused in a loop](#controller-refused-in-a-loop) |
 | Slim: pairs but doesn't connect, or drops after seconds | Linux-only address off (the default from v2.8.1): `ps5-bt-address off`, power off, start with the loader, pair again |
 | Original PS5: the settings find no new devices | An old kernel quirk; update PS5 Bazzite Deck |
