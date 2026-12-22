@@ -21,7 +21,7 @@ Modes, black screens, 4K120, VRR and HDR. Performance once there is a picture is
 | Colours too dark or washed out without HDR | [RGB range](#rgb-range) |
 | No picture until the HDMI cable is replugged | Turn off the TV's HDMI Device Link/CEC and auto input switching; report it with `ps5-report` |
 | Black after choosing a mode | Desktop: wait 15 seconds, the old mode returns. Game Mode keeps it: [change the mode](#change-the-mode-from-a-desktop) over SSH |
-| Black after the logo since v3.4.3, console running (original PS5 on system software 4.03 or 4.50, FLAVA3) | Over SSH: `sudo rpm-ostree kargs --append=hdmi.flava3_hdcp=2`, then restart. It stays set across updates. Without SSH: on a PC, add ` hdmi.flava3_hdcp=2` to the end of the line in `cmdline.txt` on the drive's boot partition, start once, then run the command above. v3.5.18 tries to pick this by itself but does so too late, so keep the option there. Later versions fix that (not confirmed on a console yet) |
+| Black after the logo since v3.4.3, console running (original PS5 on system software 4.03 or 4.50, FLAVA3) | Over SSH: `sudo rpm-ostree kargs --append=hdmi.flava3_hdcp=2`, then restart. It stays set across updates. Without SSH: on a PC, add ` hdmi.flava3_hdcp=2` to the end of the line in `cmdline.txt` on the drive's boot partition, start once, then run the command above. From v3.5.19 this is picked by itself and the option can go (`sudo rpm-ostree kargs --delete=hdmi.flava3_hdcp=2`): confirmed on 4.50 ([#189](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/189)), not tried on 4.03 yet, so keep SSH at hand there |
 | Black after every change of resolution or refresh rate, until a cold start (FLAVA3) | Not fixed yet ([#97](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/97)). Start in the mode you want; report with `ps5-report` |
 | Black at the start now and then, fine at the next start | Start again with the loader. PS5 Bazzite Deck v3.4.3 has a kernel fix for it (by Delta) |
 | TV dark at every mode after trying 4K120 | Unplug the TV's power for a minute, then start the console |
@@ -136,7 +136,7 @@ PS5 Bazzite Deck only. On FLAVA3 it is confirmed at 4K60, 1080p120, 1440p60 and 
 
 - No "Enable VRR" option: a display without a VRR range, or VRR off for that input on the TV. Some HDMI 2.1 TVs only show it from v3.5.18 ([#226](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/226)). `sudo dmesg | grep "PS5 VRR"` says which.
 - The range never goes below 48 Hz (OLEDs flicker below it): under 48 fps, frames are doubled in 100 and 120 Hz modes, and 60 Hz modes stay at 60.
-- FreeSync-only monitors: from v2.7.1.
+- FreeSync-only monitors: from v2.7.1 on FLAVA3. A Slim or Pro with the VERDE chip shows `no HDMI VRR in the EDID` and offers no VRR on them.
 
 ## HDR {#hdr}
 
