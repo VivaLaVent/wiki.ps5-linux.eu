@@ -41,7 +41,7 @@ The console has one of two HDMI chips. Check yours: `sudo dmesg | grep "HDMI IC 
 | 1440p120 | ✅ | ⚠️ PS5 Bazzite Deck v2.7+, few reports |
 | 4K120 | ✅ on TVs that take the link, see [4K120](#4k120-over-hdmi-21-frl) | ✅ PS5 Bazzite Deck v3.0+ |
 | 1080p100, 1440p100, 4K100 | ⚠️ PS5 Bazzite Deck v2.7+ | ⚠️ not 4K100 |
-| 144/165 Hz, ultrawide, other modes the display lists (up to 600 MHz) | ⚠️ PS5 Bazzite Deck v2.7+ | ⚠️ only 1440p144, PS5 Bazzite Deck v3.4.8+ |
+| 144/165 Hz, ultrawide, other modes the display lists (up to 600 MHz) | ⚠️ PS5 Bazzite Deck v2.7+ | ⚠️ only 1440p144, PS5 Bazzite Deck v3.4.7+ |
 | HDR | ✅ | ✅ PS5 Bazzite Deck v3.0+ |
 | VRR | ✅ | ⚠️ PS5 Bazzite Deck v3.4+, few reports |
 
