@@ -88,9 +88,9 @@ Older CachyOS images needed this Gamescope session fix for a different problem:
 sed -i 's/-steamos3//' /usr/bin/gamescope-session-ps5
 ```
 
-### "Repairing" or "PS5 wasn't turned off properly" {#repairing-or-ps5-wasnt-turned-off-properly}
+### "Repairing", "PS5 wasn't turned off properly" or a database rebuild {#repairing-or-ps5-wasnt-turned-off-properly}
 
-Expected after a Linux session, and harmless.
+Expected after a Linux session, on every start of the PS5 OS, and harmless. Linux starts from rest mode, so the PS5 OS never gets to shut down: to it, the console went to sleep and lost power. How you shut Linux down, or how long you wait, makes no difference, and no setting in Linux changes it.
 
 ## Using Linux
 
