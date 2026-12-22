@@ -117,6 +117,13 @@ sudo systemctl restart firewalld
 
 On v2.8 or newer, `--add-service=samba-client` in the same command puts the service back.
 
+### "/etc/sudo.conf is owned by uid 1000, should be 0" {#etc-owned-by-user}
+
+No password works any more, not even the right one: the system's settings in `/etc` belong to your user instead of root, so `sudo` and every password window refuse. A command or script did that after the first start, for example `chown -R` on the wrong folder; the downloadable image doesn't have it (checked for PS5 Bazzite Deck v3.5.19).
+
+- What ran: `journalctl _COMM=sudo | grep COMMAND` lists every command that was started with `sudo`.
+- Repair: copy your files somewhere safe and flash the drive again. Skip the step that caused it. `ls -ld /etc` should show `root root`.
+
 ### Settings or drivers missing at random {#modules-or-sysctl-settings-not-loading}
 
 Things fail at random after boot: a driver is missing, `/etc/sysctl.d` values are not applied, or a service behaves differently from one boot to the next.
