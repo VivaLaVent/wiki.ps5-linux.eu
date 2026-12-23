@@ -18,6 +18,7 @@ applies_to: all
 | No Wi-Fi after a warm reboot | Power off and start with the loader. PS5 Bazzite Deck repairs it by itself from v2.8 |
 | Bazzite: no networks listed | Remove `/etc/NetworkManager/conf.d/iwd.conf`, then `sudo systemctl restart NetworkManager` <a id="bazzite-no-wi-fi-networks"></a> |
 | A hidden network doesn't show up | `ext_scan=2` on the `options moal` line; the default in current drivers and PS5 Bazzite Deck from v2.8 |
+| Connect without a desktop, from the text login | `nmcli device wifi list` (`q` leaves the list), then `sudo nmcli -a device wifi connect "NAME"`; it asks for the password. `nmtui` isn't in Bazzite |
 | The interface shows as unavailable | `nmcli radio wifi on; rfkill unblock wifi` |
 | Slow, dropping, or stuck under load | The firmware's own power saving: `ps_mode=0`, see [Drops under load](#driver-stuck-under-sustained-load) |
 | The driver loads but no interface appears | [Firmware in the wrong place](#adapter-shows-as-unclaimed-the-driver-loads-but-never-binds) |
