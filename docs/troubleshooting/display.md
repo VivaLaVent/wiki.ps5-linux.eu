@@ -134,7 +134,7 @@ FLAVA3 only, over HDMI 2.1 (FRL). Offered when the display announces FRL at 4 la
 
 PS5 Bazzite Deck only. On FLAVA3 it is confirmed at 4K60, 1080p120, 1440p60 and 1440p120, and at 4K120 from v3.5.17 (before that it came on after some starts only). At 4K120 with a VRR profile per game, the first start of that game can go wrong up to v3.5.18: use v3.5.19 or later, or add [`hdmi.vrr_after_link=1`](/post-install/boot-options) on v3.5.18. Steam's VRR setting switches it.
 
-**On a Slim or Pro with the VERDE chip, leave VRR off.** Switching it on gave no signal on the two consoles that tried it, and the official driver has the same problem. If the picture is gone: `sudo rpm-ostree kargs --append=hdmi.verde_vrr=0` over SSH, then restart. From v3.5.21 it is off by default there.
+**On a Slim or Pro with the VERDE chip, leave VRR off.** Switching it on gives no signal every time on one Slim (TCL C61B), with the official driver too, and nobody has reported it working. If the picture is gone: `sudo rpm-ostree kargs --append=hdmi.verde_vrr=0` over SSH, then restart. From v3.5.21 it is off by default there.
 
 - No "Enable VRR" option: a display without a VRR range, or VRR off for that input on the TV. Some HDMI 2.1 TVs only show it from v3.5.18 ([#226](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/226)). `sudo dmesg | grep "PS5 VRR"` says which.
 - The range never goes below 48 Hz (OLEDs flicker below it): under 48 fps, frames are doubled in 100 and 120 Hz modes, and 60 Hz modes stay at 60.
