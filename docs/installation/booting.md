@@ -63,10 +63,24 @@ If you are testing repeatedly, you can wake the PS5 from rest mode with a DualSe
 | Orange, blinking | Going into rest mode, wait |
 | Orange, solid | Ready: press the power button now |
 | White | Linux has booted |
+| Blue, blinking slowly and never white | Linux didn't start, see [below](#blue-light) |
 | White straight to solid orange, no blinking | Rest mode was refused; the power button starts the PS5 OS, see [Error messages](/troubleshooting/error-messages#rest-mode-error-back-to-the-ps5-login-screen) |
 | Back to the PS5 OS | You pressed the power button too early, or USB power in rest mode is not enabled |
 
 A white LED with no picture usually means Linux is running and only the display is stuck, see [Black screen](/troubleshooting/display#black-screen).
+
+### Blue light keeps blinking {#blue-light}
+
+The console woke up, but Linux never started. Hold the power button until the PS5 is off and try again. These helped others, easiest first:
+
+1. Press the power button as soon as the orange light stops blinking, not minutes later.
+2. Send only the Linux loader, after a fresh jailbreak: no etaHEN, kstuff or other payload before it.
+3. Use the loader that belongs to your Linux version. For PS5 Bazzite Deck that is the `.elf` file from the same release.
+4. Unplug the HDMI cable and plug it back in.
+5. If it started after you updated the kernel yourself: put the previous kernel back on the boot partition (`bzImage.old`, renamed to `bzImage`). On PS5 Bazzite Deck, follow `ROLLBACK.txt` there instead.
+6. Use an SSD instead of a USB stick, or flash the drive again.
+
+Still blue? Post your model, system software, Linux version and loader in #support.
 
 ## Next steps
 
