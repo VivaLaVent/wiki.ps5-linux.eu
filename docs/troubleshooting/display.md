@@ -66,7 +66,7 @@ Then work down this list and stop when you have a picture:
 
 Specific cases:
 
-- **PS5 Bazzite Deck v3.5.3 to v3.5.20, black with a cursor instead of Game Mode** <a id="no-automatic-login"></a>: the automatic login can stop working for good on a console whose clock starts in the past. `journalctl -b -u sddm | grep -c 'Session crashed'` counts up if this is it. Log in over [SSH](/post-install/ssh) or with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F3</kbd> and run the line below. Fixed in v3.5.21.
+- **PS5 Bazzite Deck v3.5.3 to v3.5.20, black with a cursor instead of Game Mode** <a id="no-automatic-login"></a>: the automatic login can stop working for good on a console whose clock starts in the past. The last line before the black screen can be `Failed to start user@959.service - User Manager for UID 959`. `journalctl -b -u sddm | grep -c 'Session crashed'` counts up if this is it. Log in over [SSH](/post-install/ssh) or with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F3</kbd> and run the line below. Fixed in v3.5.21.
 
   ```bash
   sudo touch -d @1 /etc/sddm.conf; sudo systemctl restart sddm
