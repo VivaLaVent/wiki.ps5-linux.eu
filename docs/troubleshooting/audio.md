@@ -15,6 +15,8 @@ Sound goes out over HDMI with the picture.
 | Problem | Do this |
 | --- | --- |
 | Sound comes from the controller | A DualSense on a USB cable is also a sound card. Choose the HDMI output: GNOME **Settings → Sound → Output**, KDE **System Settings → Sound**, Game Mode **Settings → Audio → Output Device**. If it keeps switching back, connect the controller over Bluetooth |
+| HDMI sound at 1440p60 or 1080p120, silence at 4K60 and 1440p120 | Seen on two consoles (TCL C845, JMGO projector), not solved yet: use 1440p60 or 1080p120 for now, and report your console and display in [#274](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/274) |
+| 5.1 or 7.1 only plays on the two front speakers (PS5 Bazzite Deck v3.5.20) | Choose the surround output first, then change the resolution once. Fixed in v3.5.21 |
 | The HDMI output is listed but silent | Switching the sound server from PipeWire to PulseAudio has helped on some images |
 | No HDMI sound at all on a monitor, fine on a TV | No fix yet: use a USB or Bluetooth audio device |
 | Sound lags behind the picture | Update the kernel. If it remains, set the output to **Digital Surround 5.1 (HDMI)** instead of Digital Stereo |
