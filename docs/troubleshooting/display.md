@@ -66,6 +66,12 @@ Then work down this list and stop when you have a picture:
 
 Specific cases:
 
+- **PS5 Bazzite Deck v3.5.3 to v3.5.20, black with a cursor instead of Game Mode** <a id="no-automatic-login"></a>: the automatic login can stop working for good on a console whose clock starts in the past. `journalctl -b -u sddm | grep -c 'Session crashed'` counts up if this is it. Log in over [SSH](/post-install/ssh) or with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F3</kbd> and run the line below. Fixed in v3.5.21.
+
+  ```bash
+  sudo touch -d @1 /etc/sddm.conf; sudo systemctl restart sddm
+  ```
+
 - **4K display, black or blue after login** <a id="4k-display-black-screen-after-login"></a>: in the PS5 OS set **Settings → Screen and Video → Video Output** to **2160p**, not Automatic, with 120 Hz off; add `video=HDMI-A-1:3840x2160@60` to `cmdline.txt`.
 - **Black when switching to Desktop Mode** <a id="switch-to-desktop"></a> (`DTM TA is not initialized` in `dmesg`): over SSH, `steamos-session-select plasma`. Update the image; on PS5 Bazzite Deck from v2.6.1, a start with the loader goes to Desktop Mode without a switch.
 - **No signal on a Gamescope image, link training error repeating:** Gamescope doesn't probe the display again. Update the kernel, or use a desktop image.
