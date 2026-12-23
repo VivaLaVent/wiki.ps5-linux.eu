@@ -119,10 +119,28 @@ On v2.8 or newer, `--add-service=samba-client` in the same command puts the serv
 
 ### "/etc/sudo.conf is owned by uid 1000, should be 0" {#etc-owned-by-user}
 
-No password works any more, not even the right one: the system's settings in `/etc` belong to your user instead of root, so `sudo` and every password window refuse. Seen on one console, about a minute after the first start of a fresh PS5 Bazzite Deck v3.5.19. The downloadable image itself is fine and the cause isn't known yet.
+No password works any more, not even the right one: the system's settings in `/etc` belong to your user instead of root, so `sudo` and every password window refuse. You can repair it without flashing again. Open this page in a browser on the console, paste this block into a terminal and restart:
 
-- Please report it with a photo of `stat -c '%z %n' /etc/fstab` (the moment it happened) and of `journalctl -S <time>` from a few seconds before that moment, for example `journalctl -S 19:18:25`.
-- Repair: copy your files somewhere safe and flash the drive again. `ls -ld /etc` should show `root root`; check it again after the setup.
+```bash
+cat > /etc/systemd/system/repair-etc.service <<'EOF'
+[Unit]
+Description=Give /etc back to root
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/chown -R root:root /etc
+ExecStart=/usr/bin/chmod 755 /etc
+ExecStart=-/usr/bin/bash -c 'cd /usr/etc && find . -exec chown -h --reference={} /etc/{} \\;'
+ExecStart=/usr/bin/rm -f /etc/systemd/system/multi-user.target.wants/repair-etc.service /etc/systemd/system/repair-etc.service
+EOF
+ln -s ../repair-etc.service /etc/systemd/system/multi-user.target.wants/
+```
+
+It runs once during the next start and removes itself. After that `ls -ld /etc` shows `root root` and your password works again. Tried on a copy of the PS5 Bazzite Deck image, not on a console yet.
+
+**What causes it:** "Take Ownership" in the Disks app, used on the drive Linux runs from, does exactly this. Don't use it on that drive; on other drives it is fine. PS5 Bazzite Deck refuses it on the system drive from v3.5.21 on.
+
+It was seen on one console, about a minute after the first start of a fresh v3.5.19, and it isn't known whether that button was used there. If you have this error, please report what this prints: `journalctl --no-pager | grep -i take-ownership`.
 
 ### Settings or drivers missing at random {#modules-or-sysctl-settings-not-loading}
 
