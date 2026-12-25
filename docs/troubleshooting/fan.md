@@ -16,6 +16,7 @@ applies_to: all
 | Fan cycles loud and quiet, about 90 °C with a quiet fan, or spins up at power off (PS5 Bazzite Deck up to v2.8) | Update: fixed in v2.8.1 |
 | The PS5 OS fan runs fast after Linux | Update to v2.8 or newer: it repairs the fan table at the first start |
 | Fan behaves oddly after a restart with PS5 Hardware Control | Turn off its **Restore on Startup**, or update the plugin |
+| PS5 Bazzite Deck: `ps5_control` or `ps5boost.service` fails with `Device or resource busy` | You don't need ps5-linux-tools there, the system controls the fan and the clocks itself. `sudo systemctl disable --now ps5fan ps5boost`, then restart |
 | Fan off or CPU slow on an upstream kernel | `ps5_control` from [ps5-linux-tools](https://github.com/ps5-linux/ps5-linux-tools), see [Clocks and boost](/troubleshooting/gpu#clocks-and-boost) |
 
 ## What runs the fan
