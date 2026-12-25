@@ -27,7 +27,9 @@ It is broken on the PS5 and can't be dismissed once it starts. Turn it off in yo
 
 ## Set the GPU memory
 
-For gaming, set `vram.txt` on the boot partition to 6 GB, `180000000` (a hexadecimal byte count), see [Edit vram.txt](/post-install/boot-options#edit-vramtxt). PS5 Bazzite Deck sets its own memory setup instead (1 GB with the kernel's scanout segment, from v3.4), see [VRAM](/troubleshooting/gpu#vram). Why 6 GB, and when to choose less or raise `ttm.pages_limit`, is on [VRAM](/troubleshooting/gpu#vram).
+**PS5 Bazzite Deck: leave it alone.** It sets 2 GB itself, and games take more from the shared memory when they need it. With 6 GB you only have 10 GB left for everything else.
+
+Other images: for gaming, set `vram.txt` on the boot partition to 6 GB, `180000000` (a hexadecimal byte count), see [Edit vram.txt](/post-install/boot-options#edit-vramtxt). Why 6 GB, and when to choose less or raise `ttm.pages_limit`, is on [VRAM](/troubleshooting/gpu#vram).
 
 ## Gaming performance {#gaming-performance}
 
@@ -39,7 +41,7 @@ Pick **Proton Experimental** in Steam's compatibility settings for the newest fi
 
 ### Performance tips
 
-The basics (6 GB in `vram.txt`, and on other distros the fan, clocks and Wi-Fi driver) come first. On top of those:
+The basics come first on other distros than PS5 Bazzite Deck: 6 GB in `vram.txt`, the fan, the clocks and the Wi-Fi driver. On top of those:
 
 - **Render below 4K.** 1800p gives most games a large frame rate gain over 4K for little visible loss; 1440p more so.
 - **Remove `idle=halt`** from `cmdline.txt` if you notice micro-stuttering.
