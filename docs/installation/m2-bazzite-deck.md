@@ -21,13 +21,15 @@ First [install the drive and run `m2_init`](/installation/m2-install). Only `m2_
 
    It shows what it copies and asks you to type `yes`; everything on the M.2's Linux partition is erased. The copy takes 10 to 30 minutes and shows its progress. At the end it checks that `cmdline.txt` (and on bootc every boot entry) starts the M.2.
 
-   On v3.4.7 to v3.5 the copy ends with `rsync error: some files/attrs were not transferred (code 23)` and the install stops there: SELinux doesn't let rsync take the label off a file. v2.5.1 and older don't have the command yet, or ship a version that stops with `would change RO state`. In both cases run the current one straight from the repository instead:
+   On v3.4.7 to v3.5 the copy ends with `rsync error: some files/attrs were not transferred (code 23)` and the install stops there: SELinux doesn't let rsync take the label off a file. v2.5.1 and older say `command not found` or stop with `would change RO state`. In both cases run the current one straight from the repository instead:
 
    ```bash
    curl -fsSLo /tmp/ps5-m2-install https://raw.githubusercontent.com/VivaLaVent/ps5-bazzite-deck/main/tools/ps5-m2-install.sh && sudo bash /tmp/ps5-m2-install
    ```
 
    For `--back` later, run the same with `--back` at the end.
+
+   Another image, such as CachyOS or Ubuntu, never has the command: follow [Other images](/installation/m2-other-images) there.
 
 2. **Power off and start with the loader.** The system now starts from the M.2: `findmnt /` shows an `nvme` partition as its source. The first start can show a grey or black screen: power off once more and use the loader again.
 
@@ -42,7 +44,7 @@ Two M.2 installs lost their partition table after an update to v3.4.3, and the c
 From v3.4.6, PS5 Bazzite Deck saves a copy of the M.2's partition table at every start, on the USB drive's boot partition and in `/var/lib/ps5-m2` on the M.2. If the console no longer starts from the M.2 and the drive shows no partition, the table can be written back from that copy with the M.2 in a Linux PC: follow [M.2 recovery](https://github.com/VivaLaVent/ps5-bazzite-deck/blob/main/docs/m2-recovery.md). Nothing is written until you type `yes`. In a running USB system, `sudo ps5-m2-install --restore-steps` shows the same steps for your drive.
 
 :::warning[Don't reinstall over it]
-`m2_init` and `ps5-m2-install` both erase the M.2's Linux partition, files included. Restore the table first, or ask for help on Discord.
+`ps5-m2-install` erases the M.2's Linux partition, files included, and `m2_init` writes a new partition table over what is left of the old one. Restore the table first, or ask for help on Discord.
 :::
 
 ## Starting without the USB drive (experimental) {#usb-free}
