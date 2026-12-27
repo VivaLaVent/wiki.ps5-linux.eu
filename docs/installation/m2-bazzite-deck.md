@@ -37,6 +37,16 @@ To go back to the USB system: `sudo ps5-m2-install --back` (or the download line
 
 **Updates work as before,** with `sudo bootc upgrade`. Keep the USB drive plugged in for them.
 
+## Use a smaller USB drive {#small-usb}
+
+With the system on the M.2, the USB drive only holds the boot files. They fit on a stick of 8 GB or more, which is too small to flash the image on. Copy the partitions instead, on a Linux PC or with a GParted live USB:
+
+1. In GParted, give the new stick a new partition table of the type `gpt`. This erases the stick.
+2. Copy and paste these partitions from your current boot drive: the 1 GB one (`/boot`), the FAT32 one named `boot`, and the 1 MB one if there is one. Leave out the big one.
+3. Unplug the old drive, plug the stick into the PS5 and start with the loader. Never plug both in together: their partitions have the same IDs.
+
+Keep the old drive until the stick has worked for a few starts and one update. Three people did this with v2.10 to v2.14; it hasn't been reported for a newer version yet.
+
 ## If the M.2 install is gone {#partition-table}
 
 Two M.2 installs lost their partition table after an update to v3.4.3, and the cause is still unknown. Copy your files from an M.2 install somewhere safe before you update it.
