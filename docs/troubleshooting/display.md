@@ -146,6 +146,8 @@ PS5 Bazzite Deck only. On FLAVA3 it is confirmed at 4K60, 1080p120, 1440p60 and 
 - The range never goes below 48 Hz (OLEDs flicker below it): under 48 fps, frames are doubled in 100 and 120 Hz modes, and 60 Hz modes stay at 60.
 - FreeSync-only monitors: from v2.7.1 on FLAVA3. A Slim or Pro with the VERDE chip shows `no HDMI VRR in the EDID` and offers no VRR on them. The test option `hdmi.verde_freesync=1` of v3.5.20 gave a black screen on the first monitor that tried it: don't use it for now.
 
+**Brightness that jumps when the mouse moves** comes from VRR on **Always**: the desktop drops to a low refresh rate while nothing moves, and many TVs are a little brighter or darker there. Use **Automatic**, which uses VRR only for full-screen apps and games.
+
 ## HDR {#hdr}
 
 FLAVA3, and VERDE from PS5 Bazzite Deck v3.0. On VERDE, HDR goes out as 12-bit YCbCr 4:2:2, and 4K at 100/120 Hz over FRL as 10-bit with HDR. If a VERDE console shows wrong colours since v3.0, switch the new parts off, then start with the loader: `sudo rpm-ostree kargs --append=hdmi.verde_infoframes=0 --append=hdmi.verde_deep_colour=0 --append=hdmi.verde_frl=0`. If it doesn't start at all: on a PC, add ` hdmi.verde_infoframes=0 hdmi.verde_deep_colour=0 hdmi.verde_frl=0` to the end of the line in `cmdline.txt` on the drive's boot partition.
@@ -170,6 +172,8 @@ Dark or washed-out colours without HDR: set the TV's HDMI black level to match. 
 4K60 RGB, 120 Hz and VRR disappear a few seconds after the start. PS5 Bazzite Deck writes the SCDC data such TVs expect; on other images, update the kernel.
 
 ## 4K60 only as 4:2:0 {#4k60-only-420}
+
+**Check the TV's own setting first.** On Samsung TVs, switch on **Input Signal Plus** for the PS5's HDMI port (Settings > General or Connection > External Device Manager; called **HDMI UHD Color** up to 2018). While it is off, the port takes 4K60 only as 4:2:0. Other brands have a similar setting per port, often called enhanced or deep color. Restart Linux afterwards.
 
 Some TVs report a lower top HDMI clock in their EDID than they take, and then list 4K60 only as 4:2:0, or not at all. From v3.4.6, PS5 Bazzite Deck can use another limit. On the PS5 in Linux:
 
