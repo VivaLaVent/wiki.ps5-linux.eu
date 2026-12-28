@@ -40,6 +40,16 @@ H=$(dirname $(grep -l ps5_fan /sys/class/hwmon/hwmon*/name))
 echo 3 | sudo tee $H/pwm1_enable
 ```
 
+From v3.5.22 there is a command for all of this:
+
+| Command | What it does |
+| --- | --- |
+| `ps5-fan` | Shows what controls the fan, the temperature and the speed |
+| `sudo ps5-fan target 70` | The console holds the chip at 70 °C, from the next start (40 to 90, or `default`) |
+| `sudo ps5-fan speed 60` | A fixed speed in percent (20 to 100), until the next start. At 90 °C the driver goes to full speed by itself |
+| `sudo ps5-fan curve` | The kernel curve, now and at every start. The fan stops while the chip is cool |
+| `sudo ps5-fan auto` | Back to the console's own control |
+
 ## PS5 Hardware Control {#hwcon}
 
 NotHavocc's tool sets a curve or a target from a window: [ps5-hwcon-plugin](https://github.com/NotHavocc/ps5-hwcon-plugin) for Game Mode ([Decky](/post-install/decky)) and [ps5-hwcon-gui](https://github.com/NotHavocc/ps5-hwcon-gui) for the desktop. Every setting runs as a kernel curve. **Restore on Startup** re-applies it at each start; turn it off to stay on the console's control.
