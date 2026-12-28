@@ -145,6 +145,7 @@ PS5 Bazzite Deck only. On FLAVA3 it is confirmed at 4K60, 1080p120, 1440p60 and 
 - No "Enable VRR" option: a display without a VRR range, or VRR off for that input on the TV. Some HDMI 2.1 TVs only show it from v3.5.18 ([#226](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/226)). `sudo dmesg | grep "PS5 VRR"` says which.
 - The range never goes below 48 Hz (OLEDs flicker below it): under 48 fps, frames are doubled in 100 and 120 Hz modes, and 60 Hz modes stay at 60.
 - FreeSync-only monitors: from v2.7.1 on FLAVA3. A Slim or Pro with the VERDE chip shows `no HDMI VRR in the EDID` and offers no VRR on them. The test option `hdmi.verde_freesync=1` of v3.5.20 gave a black screen on the first monitor that tried it: don't use it for now.
+- **Through an AV receiver, the picture blanks for seconds at low frame rates**: fixed in v3.5.23 on FLAVA3. Some receivers pass on HDMI's own VRR but not FreeSync, and Linux only sent FreeSync's signal. Confirmed with a Marantz SR6015 ([#278](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/278)).
 
 **Brightness that jumps when the mouse moves** comes from VRR on **Always**: the desktop drops to a low refresh rate while nothing moves, and many TVs are a little brighter or darker there. Use **Automatic**, which uses VRR only for full-screen apps and games.
 
