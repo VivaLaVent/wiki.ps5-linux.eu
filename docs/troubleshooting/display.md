@@ -145,7 +145,7 @@ PS5 Bazzite Deck only. On FLAVA3 it is confirmed at 4K60, 1080p120, 1440p60 and 
 
 - No "Enable VRR" option: a display without a VRR range, or VRR off for that input on the TV. Some HDMI 2.1 TVs only show it from v3.5.18 ([#226](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/226)). `sudo dmesg | grep "PS5 VRR"` says which.
 - The range never goes below 48 Hz (OLEDs flicker below it): under 48 fps, frames are doubled in 100 and 120 Hz modes, and 60 Hz modes stay at 60.
-- FreeSync-only monitors: from v2.7.1 on FLAVA3. A Slim or Pro with the VERDE chip shows `no HDMI VRR in the EDID` and offers no VRR on them. The test option `hdmi.verde_freesync=1` of v3.5.20 gave a black screen on the first monitor that tried it: don't use it for now.
+- FreeSync-only monitors: from v2.7.1 on FLAVA3. A Slim or Pro with the VERDE chip shows `no HDMI VRR in the EDID` and offers no VRR on them. The test option `hdmi.verde_freesync=1` of v3.5.20 to v3.5.25 gave a black screen on the first monitor that tried it, and is gone in v3.6.
 - **Through an AV receiver, the picture blanks for seconds at low frame rates**: fixed in v3.5.23 on FLAVA3. Some receivers pass on HDMI's own VRR but not FreeSync, and Linux only sent FreeSync's signal. Confirmed with a Marantz SR6015 ([#278](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/278)).
 
 **The screen goes black when you take a screenshot on the desktop**, twice for about 4 seconds at 4K120: KDE switches VRR on and off for the screenshot tool. Fixed in v3.5.25. On older versions, or if you made window rules of your own: **System Settings → Window Management → Window Rules → Add New**, window class **Exact Match** `org.kde.spectacle`, add the property **Adaptive sync** and choose **Force** and **No**.
@@ -159,7 +159,7 @@ FLAVA3, and VERDE from PS5 Bazzite Deck v3.0. On VERDE, HDR goes out as 12-bit Y
 On FLAVA3, HDR goes out as 12-bit 4:2:2 only at **1080p60 or 4K60**. Washed out: check which the kernel used, with HDR on:
 
 ```bash
-echo 'file drivers/ps5/hdmi.c +p' | sudo tee /sys/kernel/debug/dynamic_debug/control
+echo 'file drivers/ps5/hdmi* +p' | sudo tee /sys/kernel/debug/dynamic_debug/control
 sudo dmesg | grep 'hdmi: setup:' | tail -3
 ```
 
@@ -269,4 +269,4 @@ The EDID, for a paste: `sudo cat /sys/class/drm/card0-DP-1/edid | base64 -w0; ec
 
 ## Kernel parameters
 
-All display parameters are on [Boot options](/post-install/boot-options#options). PS5 Bazzite Deck v2.10 to v3.4.5 had test switches for parts of the display driver (`hdmi.rearm`, `hdmi.edid_keep`, `hdmi.scdc_writes`, `hdmi.sleep_mute` and later `hdmi.bt2020_rgb` and four `hdmi.verde_` ones, all on by default). From v3.4.6 what they switched is always on, and setting them has no effect.
+All display parameters are on [Boot options](/post-install/boot-options#options). PS5 Bazzite Deck v2.10 to v3.4.5 had test switches for parts of the display driver (`hdmi.rearm`, `hdmi.edid_keep`, `hdmi.scdc_writes`, `hdmi.sleep_mute` and later `hdmi.bt2020_rgb` and four `hdmi.verde_` ones, all on by default). From v3.4.6 what they switched is always on, and setting them has no effect. From v3.6 the same goes for `hdmi.vrr_after_link`, `hdmi.vrr_step_ms`, `hdmi.verde_1440p_high`, `amdgpu.ps5_dentist_kick` and `amdgpu.ps5_underflow_recovery`, and `hdmi.verde_freesync` is gone. An option that no longer exists is taken out of `cmdline.txt` by itself.

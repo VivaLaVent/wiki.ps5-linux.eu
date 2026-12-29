@@ -193,7 +193,7 @@ v2.5's **OS Update Channel** in Steam also switches to Bazzite's own images, whi
 
 ### Steam: "Update Error" {#steam-update-error}
 
-PS5 Bazzite Deck up to v2.6.3: Steam's update button can't update the PS5 (Bazzite's updater behind it doesn't run with the PS5 kernel). Update with `sudo bootc upgrade` instead, see [Updating](/updating/bootc#updating). From v2.7 Steam finds no update.
+PS5 Bazzite Deck up to v2.6.3: Steam's update button can't update the PS5 (Bazzite's updater behind it doesn't run with the PS5 kernel). Update with `sudo bootc upgrade` instead, see [Updating](/updating/bootc#updating). From v2.7 to v3.5.25 Steam finds no update, and from v3.6 the button works. If it shows the error there, `sudo bootc upgrade` in a terminal says why.
 
 ### "No update available" {#no-update-available}
 

@@ -122,7 +122,6 @@ const config: Config = {
           {from: '/advanced/kernel-sources', to: '/choose/kernel-sources'},
           {from: '/advanced/image-build', to: '/choose/image-build'},
           {from: '/post-install/distro-notes', to: '/post-install/not-bazzite-deck'},
-          {from: '/troubleshooting/known-issues', to: '/troubleshooting/error-messages'},
           {from: '/troubleshooting/common-problems', to: '/troubleshooting/getting-help'},
           {from: '/troubleshooting/modules-not-loading', to: '/troubleshooting/error-messages'},
           {from: '/troubleshooting/recovery', to: '/troubleshooting/error-messages'},

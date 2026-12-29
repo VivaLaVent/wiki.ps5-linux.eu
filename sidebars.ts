@@ -5,7 +5,7 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 // has its shared page under All images and its per-image page in that image's group (DualSense, Warm reboots, boot
 // options), never nested under All images. Installing has no per-image groups, so First boot and Install to the M.2
 // keep one child per image there.
-// Troubleshooting: the start page (SSH and logs), error messages, then one page per component.
+// Troubleshooting: the start page (SSH and logs), known issues, error messages, then one page per component.
 
 const sidebars: SidebarsConfig = {
   wikiSidebar: [
@@ -118,6 +118,7 @@ const sidebars: SidebarsConfig = {
       label: 'Troubleshooting',
       link: {type: 'doc', id: 'troubleshooting/getting-help'},
       items: [
+        'troubleshooting/known-issues',
         'troubleshooting/error-messages',
         'troubleshooting/display',
         'troubleshooting/gpu',

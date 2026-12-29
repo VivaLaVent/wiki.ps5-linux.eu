@@ -25,7 +25,7 @@ sudo systemctl daemon-reload && sudo systemctl start ostree-finalize-staged.serv
 
 | Channel | Follows |
 | --- | --- |
-| **Stable** | The release marked **Latest**, plus Bazzite's weekly updates |
+| **Stable** | The release marked **Latest**, plus Bazzite's updates a week after Beta |
 | **Beta** | The newest pre-release, plus Bazzite's weekly updates |
 
 To change channel, switch. The switch downloads the channel's newest build, which takes over at the next start with the loader; no update is needed afterwards.
@@ -38,13 +38,13 @@ sudo bootc switch ghcr.io/vivalavent/ps5-bazzite-bootc:beta
 sudo bootc switch ghcr.io/vivalavent/ps5-bazzite-bootc:stable
 ```
 
-Steam's **Settings → System → OS Update Channel** does the same switch. Between releases, both channels are rebuilt with Bazzite's base updates: an update then installs the same release with a newer build number. Stable is built from the release marked **Latest** itself, so a change reaches it only with the next stable release.
+Steam's **Settings → System → OS Update Channel** does the same switch. Between releases, both channels are rebuilt on Mondays with Bazzite's updates: an update then installs the same release with a newer build number. Stable gets what Beta has had for a week, so a mistake in Bazzite is noticed on Beta first. Stable is built from the release marked **Latest** itself, so a change reaches it only with the next stable release.
 
 **A specific release:** switch to its version tag, for example `:v2.7.3` instead of `:beta`. The console then stays on that release, without weekly updates, until you switch to `:stable` or `:beta` again.
 
 ## Update {#updating}
 
-Already on the channel you want:
+Already on the channel you want: from v3.6, **Settings → System** in Steam looks for an update, installs it and asks you to restart. Or in a terminal, on any version:
 
 ```bash
 sudo bootc upgrade
@@ -53,8 +53,9 @@ sudo bootc upgrade
 The update takes over at the next start with the loader. Use the loader from the same release: from v2.13 it brings a PS5 Pro's GPU firmware on that first start (up to v2.12.1, a Pro needs one start more).
 
 - **`No update available`** means your channel has nothing newer, not that something is broken. On **Stable** that is the release marked **Latest**; pre-releases are only on **Beta**.
-- **Steam's update button doesn't update the PS5.** Bazzite's updater behind it needs a security module the PS5 kernel doesn't run. Up to v2.6.3 Steam shows **Update Error**; from v2.7 it finds nothing. Steam may also show SteamOS patch notes: those are Valve's notes for its channel, not this image's.
-- **Your channel decides the kernel:** Stable gets the kernel of the release marked **Latest**, Beta the newest pre-release's. `uname -r` shows the same kernel across several releases (`7.3.1-viva` up to v2.7.3, `7.3.3-viva` from v2.8, `7.3.5-viva` from v3.0, `7.3.6-viva` from v3.2.1, `7.3.7-viva` from v3.4.3, `7.3.8-viva` from v3.4.6); the release itself is on the `deck=` line, see [Which version runs](#which-version-runs).
+- **Steam finds no update on v3.5.25 or older**, whatever is available: use `sudo bootc upgrade` once to get to v3.6. From v3.6 it also finds nothing while the boot USB drive of an M.2 install isn't plugged in, because the update couldn't be started then. The patch notes Steam shows are Valve's for SteamOS, not this image's.
+- **After the restart the PS5's own system starts once**, also with [warm reboots](/post-install/warm-reboot-bazzite-deck) on. Start with the loader as usual.
+- **Your channel decides the kernel:** Stable gets the kernel of the release marked **Latest**, Beta the newest pre-release's. `uname -r` shows the same kernel across several releases (`7.3.1-viva` up to v2.7.3, `7.3.3-viva` from v2.8, `7.3.5-viva` from v3.0, `7.3.6-viva` from v3.2.1, `7.3.7-viva` from v3.4.3, `7.3.8-viva` from v3.4.6, `7.3.9-viva` from v3.5.5, `7.3.11-viva` from v3.6); the release itself is on the `deck=` line, see [Which version runs](#which-version-runs).
 - **The loader isn't part of the update.** The `.elf` on your USB stick or in your payload manager stays as it is; replace it only when the release notes say so.
 - **`mount: (hint) your fstab has been modified`** before the update starts is harmless.
 - **The first start after an update** can still use the old VRAM size; power off and start with the loader once more, see [VRAM](/troubleshooting/gpu#vram).
