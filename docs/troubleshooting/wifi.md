@@ -21,6 +21,8 @@ applies_to: all
 | Connect without a desktop, from the text login | `nmcli device wifi list` (`q` leaves the list), then `sudo nmcli -a device wifi connect "NAME"`; it asks for the password. `nmtui` isn't in Bazzite |
 | The interface shows as unavailable | `nmcli radio wifi on; rfkill unblock wifi` |
 | Slow, dropping, or stuck under load | The firmware's own power saving: `ps_mode=0`, see [Drops under load](#driver-stuck-under-sustained-load) |
+| Wi-Fi stops after a while and only comes back after a restart, and `dmesg` shows `0x10d` | [Gone after a change of access point](#access-point-change) |
+| Your 5 GHz network isn't in the list, with the IW620 | Disconnect from Wi-Fi, then open the list again. The driver doesn't search for networks while it is connected |
 | The driver loads but no interface appears | [Firmware in the wrong place](#adapter-shows-as-unclaimed-the-driver-loads-but-never-binds) |
 | Connects only after switching Wi-Fi off and on once | Known right after a first start; do that once |
 
@@ -101,6 +103,32 @@ PCIe In-band Reset Fail
 ```
 
 Load the driver with `ps_mode=0` instead of `ps_mode=2` on its `options moal` line. `0` keeps the firmware's default, which has power saving on; `2` switches it off, and that is what ran into the reset loop. PS5 Bazzite Deck ships `ps_mode=0` in `/usr/lib/modprobe.d/ps5.conf`; check with `cat /sys/module/moal/parameters/ps_mode`. With two `options moal` files in `/etc/modprobe.d/`, modprobe merges both: keep one.
+
+## Gone after a change of access point {#access-point-change}
+
+On the IW620, `dmesg` shows:
+
+```text
+Timeout cmd id (88.075785) 802_11_REMAIN_ON_CHANNEL [0x10d], act = 0x1
+IW620: cmd 0x10d timeout is not recoverable (soft 0/3)
+PCIe In-band Reset Fail
+```
+
+In the two logs that show the moments before, the router had just asked the console to move to another access point, the 2.4 GHz one. The chip stops answering then, and only a restart brings it back.
+
+`host_mlme=0` lets the chip change access points by itself. On one console, Wi-Fi then dropped in one of about 13 starts; without it, it dropped in both starts of a comparison. On PS5 Bazzite Deck:
+
+```bash
+echo 'options moal host_mlme=0' | sudo tee /etc/modprobe.d/iw620-host-mlme.conf
+```
+
+Then power off and start with the loader. On other distros, add `host_mlme=0` to the `options moal` line you already have.
+
+Networks that only allow WPA3 can't be used with it. To go back, delete the file and power off again.
+
+:::note[Not tested]
+Different names for the 2.4 GHz and 5 GHz networks in the router, with only one of them saved on the console, should avoid the change altogether.
+:::
 
 ## Wi-Fi before the first start
 
