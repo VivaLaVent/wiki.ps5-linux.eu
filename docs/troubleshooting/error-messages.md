@@ -90,7 +90,9 @@ sed -i 's/-steamos3//' /usr/bin/gamescope-session-ps5
 
 ### "Repairing", "PS5 wasn't turned off properly" or a database rebuild {#repairing-or-ps5-wasnt-turned-off-properly}
 
-Expected after a Linux session, on every start of the PS5 OS, and harmless. Linux starts from rest mode, so the PS5 OS never gets to shut down: to it, the console went to sleep and lost power. How you shut Linux down, or how long you wait, makes no difference, and no setting in Linux changes it.
+**PS5 Bazzite Deck from v3.5.24: gone with that version's loader.** It puts the PS5's own drives away cleanly before Linux starts. Confirmed on original and Slim consoles with system software 13.00 to 13.60. With `ps5_autoloader` the loader is replaced by itself while Linux runs, so it works from the second start on. Otherwise use the new `bazzite-bootc-loader` file from the [release page](https://github.com/VivaLaVent/ps5-bazzite-deck/releases). If you still see the message, an older loader started Linux.
+
+With other loaders it is expected after a Linux session, on every start of the PS5 OS, and harmless. Linux starts from rest mode, so the PS5 OS never gets to shut down: to it, the console went to sleep and lost power. How you shut Linux down, or how long you wait, makes no difference, and no setting in Linux changes it.
 
 ## Using Linux
 
