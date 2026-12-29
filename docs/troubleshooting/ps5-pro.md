@@ -31,7 +31,7 @@ The Pro's GPU needs eight `viola_*.bin` files, which the loader dumps from the P
 | 11.00, 11.20, 11.40 | No | Yes |
 | 11.60 | Yes | Yes |
 | 12.00, 12.02, 12.40, 12.70 | No | Yes |
-| 12.20 | No | Official loader (`main`) and bazzite-bootc-loader from v3.4.11, not confirmed on a console |
+| 12.20 | No | Only bazzite-bootc-loader v3.4.5 worked on the one console that tried. Its later versions and the official v2.6 stay on a [blinking blue light](#pro-1220) |
 | 12.60 | No | No |
 | 13.00 | Yes (since 14 November) | bazzite-bootc-loader from v2.16 |
 | 13.20, 13.60 | Yes | Yes |
@@ -42,6 +42,12 @@ Check:
 ```bash
 sudo dmesg | grep -i -e viola -e active_cu_number
 ```
+
+## Blinking blue light on 12.20 {#pro-1220}
+
+On a Pro with system software 12.20 the console goes to rest, and after you press the power button the light keeps blinking blue without a picture. That happened with the official loader v2.6 and with bazzite-bootc-loader v3.4.11, v3.5.8, v3.5.21, v3.5.23 and v3.5.24.
+
+Use the loader of PS5 Bazzite Deck [v3.4.5](https://github.com/VivaLaVent/ps5-bazzite-deck/releases/tag/v3.4.5) instead. It starts newer versions of the image too: v3.5.24 ran with all 60 compute units and without freezes. With `ps5_autoloader`, give the file a name of its own, such as `loader-v3.4.5.elf`, and put that name in `autoload.txt`, or Linux replaces it with the newest one.
 
 `using Viola firmware` and `active_cu_number 60` mean it is in use; 36 means the Pro runs as a base PS5.
 
