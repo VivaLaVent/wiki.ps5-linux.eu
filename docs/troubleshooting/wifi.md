@@ -116,6 +116,8 @@ PCIe In-band Reset Fail
 
 In the two logs that show the moments before, the router had just asked the console to move to another access point, the 2.4 GHz one. The chip stops answering then, and only a restart brings it back.
 
+From PS5 Bazzite Deck v3.5.25 the driver leaves the old access point first, which should cure it. That has not been confirmed on a console yet, so on older versions, or if it still happens, use the option below.
+
 `host_mlme=0` lets the chip change access points by itself. On one console, Wi-Fi then dropped in one of about 13 starts; without it, it dropped in both starts of a comparison. On PS5 Bazzite Deck:
 
 ```bash
