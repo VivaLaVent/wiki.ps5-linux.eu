@@ -21,7 +21,7 @@ Modes, black screens, 4K120, VRR and HDR. Performance once there is a picture is
 | Colours too dark or washed out without HDR | [RGB range](#rgb-range) |
 | No picture until the HDMI cable is replugged | Turn off the TV's HDMI Device Link/CEC and auto input switching; report it with `ps5-report` |
 | Black after choosing a mode | Desktop: wait 15 seconds, the old mode returns. Game Mode keeps it: [change the mode](#change-the-mode-from-a-desktop) over SSH |
-| Black after the logo since v3.4.3, console running (original PS5 on system software 4.03 or 4.50, FLAVA3) | Over SSH: `sudo rpm-ostree kargs --append=hdmi.flava3_hdcp=2`, then restart. It stays set across updates. Without SSH: on a PC, add ` hdmi.flava3_hdcp=2` to the end of the line in `cmdline.txt` on the drive's boot partition, start once, then run the command above. From v3.5.19 this is picked by itself and the option can go (`sudo rpm-ostree kargs --delete=hdmi.flava3_hdcp=2`): confirmed on 4.03 and 4.50 ([#189](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/189)) |
+| Black after the logo since v3.4.3, console running (original PS5 on system software 4.03 or 4.50, FLAVA3) | Over SSH: `sudo rpm-ostree kargs --append=hdmi.flava3_hdcp=2`, then restart. It stays set across updates. Without SSH: on a PC, add ` hdmi.flava3_hdcp=2` to the end of the line in `cmdline.txt` on the drive's boot partition, start once, then run the command above. From v3.5.25 the option is called `hdmi.hdcp=2`. From v3.5.19 this is picked by itself and the option can go (`sudo rpm-ostree kargs --delete=hdmi.flava3_hdcp=2`): confirmed on 4.03 and 4.50 ([#189](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/189)) |
 | Black after every change of resolution or refresh rate, until a cold start (FLAVA3) | Not fixed yet ([#97](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/97)). Start in the mode you want; report with `ps5-report` |
 | Black at the start now and then, fine at the next start | Start again with the loader. PS5 Bazzite Deck v3.4.3 has a kernel fix for it (by Delta) |
 | TV dark at every mode after trying 4K120 | Unplug the TV's power for a minute, then start the console |
@@ -133,6 +133,7 @@ FLAVA3 only, over HDMI 2.1 (FRL). Offered when the display announces FRL at 4 la
 
 - Check: `sudo dmesg | grep -e 4K120 -e 'over FRL'` (`4K120 possible`, `3840x2160@120 over FRL`).
 - TV dark at every mode after a failed attempt: unplug the TV's power for a minute.
+- Colours: from v3.5.25 it goes out as YCbCr 4:2:2 with 10 bits per colour, before that as RGB with 6. Coloured text on the desktop is a little less sharp; `hdmi.frl_yuv422=0` brings RGB back.
 - Never offer it: `hdmi.frl_4k120=0` in `cmdline.txt`.
 - GPU fault when switching between Game Mode and the desktop at 4K120: keep the desktop at 4K60.
 
