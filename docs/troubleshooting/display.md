@@ -148,6 +148,8 @@ PS5 Bazzite Deck only. On FLAVA3 it is confirmed at 4K60, 1080p120, 1440p60 and 
 - FreeSync-only monitors: from v2.7.1 on FLAVA3. A Slim or Pro with the VERDE chip shows `no HDMI VRR in the EDID` and offers no VRR on them. The test option `hdmi.verde_freesync=1` of v3.5.20 gave a black screen on the first monitor that tried it: don't use it for now.
 - **Through an AV receiver, the picture blanks for seconds at low frame rates**: fixed in v3.5.23 on FLAVA3. Some receivers pass on HDMI's own VRR but not FreeSync, and Linux only sent FreeSync's signal. Confirmed with a Marantz SR6015 ([#278](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/278)).
 
+**The screen goes black when you take a screenshot on the desktop**, twice for about 4 seconds at 4K120: KDE switches VRR on and off for the screenshot tool. Fixed in v3.5.25. On older versions, or if you made window rules of your own: **System Settings → Window Management → Window Rules → Add New**, window class **Exact Match** `org.kde.spectacle`, add the property **Adaptive sync** and choose **Force** and **No**.
+
 **Brightness that jumps when the mouse moves** comes from VRR on **Always**: the desktop drops to a low refresh rate while nothing moves, and many TVs are a little brighter or darker there. Use **Automatic**, which uses VRR only for full-screen apps and games.
 
 ## HDR {#hdr}
