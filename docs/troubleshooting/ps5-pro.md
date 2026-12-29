@@ -81,7 +81,7 @@ FSR4's INT8 model under Proton needs OptiScaler; its launch options are in the p
 | --- | --- |
 | `ps5_gpufreq.temp_limit=<50-95>` | Where the GPU clock (500 to 2,350 MHz) starts to drop; 85 °C by default |
 | `amdgpu.ps5_viola_fw=0` | Forces the base PS5's firmware |
-| `amdgpu.ps5_smu=0` | No GPU clock and temperature reporting |
+| `amdgpu.ps5_smu=0` | No GPU clock and temperature reporting. Gone from PS5 Bazzite Deck in v3.6 |
 | `mp1.ps5_bapm_set=<0-3>` | rmuxnet's kernel only |
 
 Confirmed on several Pros: 60 CUs, 4K120, the fan driver and the clock governor. Still open: the GPU clock reads `0 MHz` at idle. `Error finding interconnect paths: -95` in the log is harmless.

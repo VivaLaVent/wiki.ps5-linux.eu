@@ -1,0 +1,47 @@
+---
+title: Known issues
+sidebar_position: 1
+description: What isn't solved yet in the current versions of PS5 Bazzite Deck, and what helps until it is.
+hardware: [original, slim, pro]
+applies_to: bazzite-deck
+---
+
+# Known issues
+
+What isn't solved yet in PS5 Bazzite Deck v3.6, with what helps until it is. If yours isn't here, look it up under [Troubleshooting](/troubleshooting/getting-help) or report it with [`ps5-report`](/troubleshooting/getting-help#collect-logs-for-a-bug-report).
+
+## Starting and updating
+
+| Problem | What helps |
+| --- | --- |
+| The PS5's own system crashes while the loader starts Linux, about once in 100 starts | Start the console and the loader again. If it happens more often, report it with your model and system software |
+| PS5 Pro on system software 12.20: a blinking blue light instead of Linux | The loader of v3.4.5, see [Blinking blue light on 12.20](/troubleshooting/ps5-pro#pro-1220) |
+| PS5 Pro with 36 compute units instead of 60 | [GPU firmware](/troubleshooting/ps5-pro#gpu-firmware); if it stays at 36, the loader of [v3.5.8](https://github.com/VivaLaVent/ps5-bazzite-deck/releases/tag/v3.5.8) |
+| System software 8.xx and 9.xx can't start Linux | The official loader doesn't support them, see [Prerequisites](/getting-started/prerequisites) |
+| The partition table of the M.2 is gone (two consoles, after an update to v3.4.3) | Write it back from the saved copy, see [If the M.2 install is gone](/installation/m2-bazzite-deck#partition-table) |
+| After an automatic rollback to v3.4.9 or older, the console stays on that version | The last step in `ps5-auto-rollback.txt`, see [Automatic rollback](/updating/bootc#automatic-rollback) |
+
+## Picture and sound
+
+`ps5-report` names your HDMI chip, FLAVA3 or VERDE, on its first lines.
+
+| Problem | What helps |
+| --- | --- |
+| VERDE: VRR gives no signal | Leave it off, as it is by default |
+| VERDE: the display code that is new since v3.5.24 hasn't been tried there yet | If the picture stays away: `sudo rpm-ostree kargs --append=hdmi.state_machine=0` over SSH, then restart. Report it either way |
+| VERDE: 5.1 or 7.1 comes out as stereo | `hdmi.audio_channels=8`, not confirmed yet, see [Audio](/troubleshooting/audio) |
+| No HDMI sound at 4K60 and 1440p120 on some displays | 1440p60 or 1080p120, see [#274](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/274) |
+| Black after a change of resolution on some original PS5s, until a cold start | Start in the mode you want and don't change it. Newer versions have a fix that fits, not confirmed yet |
+| 4K120 isn't offered on a display with HDMI 2.1 at 24 Gbit/s, such as the Gigabyte M28U | `hdmi.frl_yuv420=1`, with a new fix in v3.6 that isn't confirmed yet ([#238](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/238)) |
+| 4K60 isn't offered, or only as 4:2:0 | [4K60 only as 4:2:0](/troubleshooting/display#4k60-only-420) |
+| Switching between Game Mode and the desktop with HDR on shows several black screens, and can fail | Turn HDR off before you switch |
+
+## Wi-Fi, games and accessories
+
+| Problem | What helps |
+| --- | --- |
+| NXP Wi-Fi chip (original PS5, some Slims): your 5 GHz network isn't in the list | Disconnect from Wi-Fi, then open the list again |
+| PS5 Pro: Wi-Fi stays connected without internet for two or three minutes (one console) | It comes back by itself. Run `ps5-report` at that moment and post it: the cause isn't known yet |
+| A game drops Game Mode to the desktop as it starts, with `flip error: Cannot allocate memory` in the log | `sudo rpm-ostree kargs --append=amdgpu.ps5_scanout_segment=320`, then restart |
+| Very demanding games can stall, with `Couldn't update BO_VA` in the log (seen with Forza Horizon 6) | Reported on v3.4.4 and not confirmed as fixed: report it if it still happens |
+| A MOZA R5 wheel base isn't found | Not solved yet, see [#334](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/334) |

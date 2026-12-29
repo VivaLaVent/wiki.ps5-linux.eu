@@ -15,6 +15,7 @@ Most problems leave Linux running behind a black screen or a missing device, so 
 
 | Problem | Page |
 | --- | --- |
+| PS5 Bazzite Deck: what isn't solved yet | [Known issues](/troubleshooting/known-issues) |
 | Linux doesn't start, an error message, an update or a kernel that fails, a system that needs repairing | [Error messages](/troubleshooting/error-messages) |
 | No picture, wrong mode, 120 Hz, 4K120, VRR, HDR, colours | [Display and HDMI](/troubleshooting/display) |
 | Games, VRAM, compute units, video encode and decode | [GPU](/troubleshooting/gpu) |
