@@ -28,8 +28,8 @@ What isn't solved yet in PS5 Bazzite Deck v3.6, with what helps until it is. If 
 | Problem | What helps |
 | --- | --- |
 | VERDE: VRR gives no signal | Leave it off, as it is by default |
-| VERDE: the display code that is new since v3.5.24 hasn't been tried there yet | If the picture stays away: `sudo rpm-ostree kargs --append=hdmi.state_machine=0` over SSH, then restart. Report it either way |
-| VERDE: 5.1 or 7.1 comes out as stereo | `hdmi.audio_channels=8`, not confirmed yet, see [Audio](/troubleshooting/audio) |
+| VERDE: the display code that is new since v3.5.24 has run on one console (a Slim at 4K60, fine) | If the picture stays away on yours: `sudo rpm-ostree kargs --append=hdmi.state_machine=0` over SSH, then restart. Report it either way |
+| VERDE: 5.1 or 7.1 comes out as stereo | v3.6 has a fix that isn't confirmed yet, without any option, see [Audio](/troubleshooting/audio) |
 | No HDMI sound at 4K60 and 1440p120 on some displays | 1440p60 or 1080p120, see [#274](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/274) |
 | Black after a change of resolution on some original PS5s, until a cold start | Start in the mode you want and don't change it. Newer versions have a fix that fits, not confirmed yet |
 | 4K120 isn't offered on a display with HDMI 2.1 at 24 Gbit/s, such as the Gigabyte M28U | 1440p at up to 144 Hz. The test option `hdmi.frl_yuv420=1` gives a black screen for about 7 seconds there and goes back to 60 Hz ([#238](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/238)) |
@@ -42,6 +42,6 @@ What isn't solved yet in PS5 Bazzite Deck v3.6, with what helps until it is. If 
 | --- | --- |
 | NXP Wi-Fi chip (original PS5, some Slims): your 5 GHz network isn't in the list | Disconnect from Wi-Fi, then open the list again |
 | PS5 Pro: Wi-Fi stays connected without internet for two or three minutes (one console) | It comes back by itself. Run `ps5-report` at that moment and post it: the cause isn't known yet |
-| A game drops Game Mode to the desktop as it starts, with `flip error: Cannot allocate memory` in the log | `sudo rpm-ostree kargs --append=amdgpu.ps5_scanout_segment=320`, then restart |
+| A game drops Game Mode to the desktop as it starts, with `flip error: Cannot allocate memory` in the log | Update to v3.6, which reserves more room by itself. On an older version: `sudo rpm-ostree kargs --append=amdgpu.ps5_scanout_segment=320`, then restart |
 | Very demanding games can stall, with `Couldn't update BO_VA` in the log (seen with Forza Horizon 6) | Reported on v3.4.4 and not confirmed as fixed: report it if it still happens |
 | A MOZA R5 wheel base isn't found | Not solved yet, see [#334](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/334) |

@@ -14,6 +14,7 @@ Clocks, compute units, VRAM and hardware video on the original PS5 and the Slim.
 
 | Problem | Do this |
 | --- | --- |
+| A game hitches in the same places every time you enter a new area (Forza Horizon 6 on a PS5 Pro) | Try `sudo rpm-ostree kargs --append=amdgpu.vm_update_mode=3`, then switch off and start again. It fixed it for plum1920; nobody else has reported on it yet. Undo: the same with `--delete` |
 | Micro-stutter | Remove `idle=halt` from `cmdline.txt` (PS5 Bazzite Deck from v3.4.10 no longer sets it) |
 | Game crashes after a long session, RAM nearly full | Less VRAM: 5 GB, see [VRAM](#vram) |
 | A game needs Mesh shaders or "DirectX 12 Ultimate" (original PS5, Slim) | PS5 Bazzite Deck from v3.0: on by default, see [Mesh shaders](#mesh-shaders). v2.14 to v2.16: `ps5-directmesh %command%` in its launch options |
@@ -78,6 +79,7 @@ Turn it off:
 E=$(for d in /boot/efi /efi; do sudo test -f $d/cmdline.txt && echo $d && break; done); sudo sed -i 's/ *amdgpu\.ps5_cu_unlock=[0-9]*//' $E/cmdline.txt && sudo cat $E/cmdline.txt
 ```
 
+- Then switch the console off completely. A warm reboot leaves the units on.
 - Glitches in a game after the unlock: first `RADV_DEBUG=nohiz %command%` in its Steam launch options.
 - Heavy artefacts with all 40: one of your disabled pairs is defective. 38 units perform like 36, so turn it off.
 - Values: `0` off, `1` probe, `2` SE0/SH0 only, `3` all, `4` probe all.
@@ -131,23 +133,24 @@ From PS5 Bazzite Deck v3.4, by Delta. The display can only show an unbroken bloc
 
 ## Mesh shaders (experimental) {#mesh-shaders}
 
-The original PS5 and the Slim have no Mesh shaders in Mesa's driver, and some D3D12 games don't start without them. PS5 Bazzite Deck ships [DirectMesh](https://github.com/lonewolf0622/Mesh-Shaders-for-Rdna-1-), a driver that adds them. From v3.0 it is the Vulkan driver of Steam, games and desktop programs there. Game Mode's own compositor stays on the standard driver from v3.0.2: on DirectMesh it drew a coloured block on screen (v3.0 and v3.0.1; `ps5-directmesh off` removes it there). Flatpak apps keep their own runtime's driver.
+The original PS5 and the Slim have no Mesh shaders in Mesa's driver, and some D3D12 games don't start without them. PS5 Bazzite Deck has [DirectMesh](https://github.com/lonewolf0622/Mesh-Shaders-for-Rdna-1-), which adds them. From v3.6 it is part of the one Vulkan driver, for Game Mode, Steam, 32- and 64-bit games and desktop programs. From v3.0 to v3.5.25 it was a second driver on an older Mesa, for Steam, 64-bit games and desktop programs. Flatpak apps keep their own runtime's driver.
 
 | | Command |
 | --- | --- |
-| Off, back to the standard driver everywhere | `ps5-directmesh off`, then restart |
+| Off everywhere | `ps5-directmesh off`, then restart |
 | On again | `ps5-directmesh on`, then restart |
 | What is set | `ps5-directmesh status` |
-| One game on the standard driver | Launch option `ps5-directmesh --system %command%` |
-| One game on DirectMesh while it is off (and on v2.14 to v2.16) | Launch option `ps5-directmesh %command%` |
+| Off for one game | Launch option `ps5-directmesh --system %command%` |
+| On for one game while it is off (and on v2.14 to v2.16) | Launch option `ps5-directmesh %command%` |
 
 Check it in a terminal: `vulkaninfo | grep -i mesh_shader` lists `VK_EXT_mesh_shader`.
 
 | Situation | Do this |
 | --- | --- |
-| The game hangs, doesn't start or the picture freezes | Put it on the standard driver with `ps5-directmesh --system %command%`, or `ps5-directmesh off` for everything. Please report it with `sudo dmesg \| grep -iE "amdgpu\|ring\|timeout" \| tail -20` |
+| The game hangs, doesn't start or the picture freezes | Switch DirectMesh off with `ps5-directmesh --system %command%`, or `ps5-directmesh off` for everything. Please report it with `sudo dmesg \| grep -iE "amdgpu\|ring\|timeout" \| tail -20` |
 | Objects are missing or drawn wrong | `RADV_BC250_MESH_TASK_IDX=0 ps5-directmesh %command%`, and report whether it changes anything |
 | Compare with the game's path without Mesh shaders | `RADV_DEBUG=nomeshshader ps5-directmesh %command%` |
+| A coloured block on screen in Game Mode (seen on v3.0 and v3.0.1) | `ps5-directmesh off` and a restart. From v3.6 Game Mode runs on DirectMesh again, without the block on the console that tried it: please report it if you see it |
 | PS5 Pro | Not needed and not used: the launcher changes nothing there |
 | Another image | Build DirectMesh yourself from its page, and add the PS5's GPU ID (`13fb` or `13db`, see `cat /sys/bus/pci/devices/0000:20:00.0/device`) to its device list or start the game with `RADV_DIRECTMESH=1` |
 
