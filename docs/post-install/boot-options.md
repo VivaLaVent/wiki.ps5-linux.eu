@@ -158,11 +158,11 @@ The exact line is on the page for your image ([PS5 Bazzite Deck](/post-install/b
 | CPU and power | `ps5.pcie_policy=0` | From v3.5.16: Linux's own PCIe settings for the devices behind the southbridge (Ethernet, disc drive, USB, Wi-Fi, M.2) instead of the PS5 system's | Deck |  |
 | CPU and power | `ps5.s2idle_tsc=0` | From v3.6 the time asleep is measured by the CPU's own counter, so the clock is right after sleep. `0` takes it from the console's clock chip again, which counts whole seconds | Deck |  |
 | Network | `mts.recovery=0` | From v3.5.17: a failed Ethernet chip is no longer reset and started again | Deck | [Ethernet](/troubleshooting/ethernet) |
+| Network | `moal.ps5_hang_recover=0` | From v3.6 the driver restarts the original PS5's NXP Wi-Fi chip when it stops answering, at most three times in ten minutes. `0` leaves Wi-Fi off then, as before | Deck |  |
 | Bluetooth | `btusb.ps5_tx_ep=<n>` | Bluetooth send endpoint on the Slim's MediaTek chip. Gone from PS5 Bazzite Deck in v3.6 | Deck, rmuxnet's | [Bluetooth](/troubleshooting/bluetooth#mediatek-on-the-slim) |
 | Bluetooth | `btusb.ps5_page_scan=0` | From v3.5.17: Linux listens for a paired controller all the time, so it connects on the first press of PS. `0` goes back to listening now and then: use it on a Slim with v3.5.17 to v3.5.19, where a connected controller stops reacting. From v3.5.20 only the Marvell chip listens all the time | Deck | [Bluetooth](/troubleshooting/bluetooth) |
 | Bluetooth | `xhci_hcd.salina_poll=<0,1>` | From v3.5.17: `1` also checks the internal Bluetooth controller's USB host every millisecond, as up to v3.5.16. From v3.5.19 that is the default on the Pro, and `0` everywhere else | Deck | [Bluetooth](/troubleshooting/bluetooth#mediatek-on-the-pro) |
 | Bluetooth | `btusb.ps5_ep_resync=1` | PS5 Pro: resyncs the Bluetooth endpoints after the firmware setup | rmuxnet's | [Bluetooth](/troubleshooting/bluetooth#mediatek-on-the-pro) |
-| Bluetooth | `moal.ps5_hang_recover=0` | From v3.6 the driver restarts the original PS5's NXP Wi-Fi chip when it stops answering, at most three times in ten minutes. `0` leaves Wi-Fi off then, as before | Deck |  |
 
 On upstream kernels, `/sys/module/hdmi/parameters/` also shows read-only state: `frl_rate`, `frl_rate_max`, `frl_failed` (write `N` to try FRL again), `allm_sink`, `allm_active` and `recovery_status`.
 
