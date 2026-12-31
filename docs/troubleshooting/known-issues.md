@@ -29,7 +29,7 @@ What isn't solved yet in PS5 Bazzite Deck v3.6 and v3.6.1, with what helps until
 | --- | --- |
 | VERDE, v3.6 only: no sound after the start | v3.6.1. Until then, change the resolution once after each start, or `sudo rpm-ostree kargs --append=hdmi.audio_channels=2` and restart. Take the option out again after the update (`--delete`) |
 | VERDE: VRR gives no signal | Leave it off, as it is by default |
-| FLAVA3: FreeSync stopped working after v3.5.24 (one Samsung 144 Hz TV) | Being looked into in [#358](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/358). Test: `echo 0 \| sudo tee /sys/module/hdmi/parameters/vrr_live`, then switch VRR off and on in Steam |
+| FLAVA3, v3.5.25 and v3.6: no FreeSync, or a picture that smears while nothing moves, once VRR is on ([#358](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/358)) | v3.6.1. Until then, `sudo rpm-ostree kargs --append=hdmi.vrr_live=0` and restart. Take the option out again after the update (`--delete`) |
 | VERDE: the display code that is new since v3.5.24 has run on three consoles, all with a picture (two Slims, an original at 4K120) | If the picture stays away on yours: `sudo rpm-ostree kargs --append=hdmi.state_machine=0` over SSH, then restart. Report it either way |
 | VERDE: 5.1 or 7.1 comes out as stereo | v3.6.1 has a fix that isn't confirmed yet, without any option, see [Audio](/troubleshooting/audio) |
 | No HDMI sound at 4K60 and 1440p120 on some displays | 1440p60 or 1080p120, see [#274](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/274) |
