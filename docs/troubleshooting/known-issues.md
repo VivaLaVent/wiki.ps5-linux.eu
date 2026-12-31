@@ -8,7 +8,7 @@ applies_to: bazzite-deck
 
 # Known issues
 
-What isn't solved yet in PS5 Bazzite Deck v3.6, with what helps until it is. If yours isn't here, look it up under [Troubleshooting](/troubleshooting/getting-help) or report it with [`ps5-report`](/troubleshooting/getting-help#collect-logs-for-a-bug-report).
+What isn't solved yet in PS5 Bazzite Deck v3.6 and v3.6.1, with what helps until it is. If yours isn't here, look it up under [Troubleshooting](/troubleshooting/getting-help) or report it with [`ps5-report`](/troubleshooting/getting-help#collect-logs-for-a-bug-report).
 
 ## Starting and updating
 
@@ -27,9 +27,11 @@ What isn't solved yet in PS5 Bazzite Deck v3.6, with what helps until it is. If 
 
 | Problem | What helps |
 | --- | --- |
+| VERDE, v3.6 only: no sound after the start | v3.6.1. Until then, change the resolution once after each start, or `sudo rpm-ostree kargs --append=hdmi.audio_channels=2` and restart. Take the option out again after the update (`--delete`) |
 | VERDE: VRR gives no signal | Leave it off, as it is by default |
-| VERDE: the display code that is new since v3.5.24 has run on one console (a Slim at 4K60, fine) | If the picture stays away on yours: `sudo rpm-ostree kargs --append=hdmi.state_machine=0` over SSH, then restart. Report it either way |
-| VERDE: 5.1 or 7.1 comes out as stereo | v3.6 has a fix that isn't confirmed yet, without any option, see [Audio](/troubleshooting/audio) |
+| FLAVA3: FreeSync stopped working after v3.5.24 (one Samsung 144 Hz TV) | Being looked into in [#358](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/358). Test: `echo 0 \| sudo tee /sys/module/hdmi/parameters/vrr_live`, then switch VRR off and on in Steam |
+| VERDE: the display code that is new since v3.5.24 has run on three consoles, all with a picture (two Slims, an original at 4K120) | If the picture stays away on yours: `sudo rpm-ostree kargs --append=hdmi.state_machine=0` over SSH, then restart. Report it either way |
+| VERDE: 5.1 or 7.1 comes out as stereo | v3.6.1 has a fix that isn't confirmed yet, without any option, see [Audio](/troubleshooting/audio) |
 | No HDMI sound at 4K60 and 1440p120 on some displays | 1440p60 or 1080p120, see [#274](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/274) |
 | Black after a change of resolution on some original PS5s, until a cold start | Start in the mode you want and don't change it. Newer versions have a fix that fits, not confirmed yet |
 | 4K120 isn't offered on a display with HDMI 2.1 at 24 Gbit/s, such as the Gigabyte M28U | 1440p at up to 144 Hz. The test option `hdmi.frl_yuv420=1` gives a black screen for about 7 seconds there and goes back to 60 Hz ([#238](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/238)) |
