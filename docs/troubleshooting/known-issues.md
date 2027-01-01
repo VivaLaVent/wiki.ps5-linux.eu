@@ -8,7 +8,7 @@ applies_to: bazzite-deck
 
 # Known issues
 
-What isn't solved yet in PS5 Bazzite Deck v3.6 and v3.6.1, with what helps until it is. If yours isn't here, look it up under [Troubleshooting](/troubleshooting/getting-help) or report it with [`ps5-report`](/troubleshooting/getting-help#collect-logs-for-a-bug-report).
+What isn't solved yet in PS5 Bazzite Deck v3.6 to v3.6.2, with what helps until it is. If yours isn't here, look it up under [Troubleshooting](/troubleshooting/getting-help) or report it with [`ps5-report`](/troubleshooting/getting-help#collect-logs-for-a-bug-report).
 
 ## Starting and updating
 
@@ -34,7 +34,7 @@ What isn't solved yet in PS5 Bazzite Deck v3.6 and v3.6.1, with what helps until
 | VERDE: 5.1 or 7.1 comes out as stereo | v3.6.1 has a fix that isn't confirmed yet, without any option, see [Audio](/troubleshooting/audio) |
 | No HDMI sound at 4K60 and 1440p120 on some displays | 1440p60 or 1080p120, see [#274](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/274) |
 | Black after a change of resolution on some original PS5s, until a cold start | Start in the mode you want and don't change it. Newer versions have a fix that fits, not confirmed yet |
-| 4K120 isn't offered on a display with HDMI 2.1 at 24 Gbit/s, such as the Gigabyte M28U | 1440p at up to 144 Hz. The test option `hdmi.frl_yuv420=1` gives a black screen for about 7 seconds there and goes back to 60 Hz ([#238](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/238)) |
+| 4K120 isn't offered on a display with HDMI 2.1 at 24 Gbit/s, such as the Gigabyte M28U | From v3.6.2: `sudo rpm-ostree kargs --append=hdmi.frl_yuv420=1` and restart, with VRR off at first ([#238](https://github.com/VivaLaVent/ps5-bazzite-deck/issues/238)). On older versions 1440p at up to 144 Hz |
 | 4K60 isn't offered, or only as 4:2:0 | [4K60 only as 4:2:0](/troubleshooting/display#4k60-only-420) |
 | Switching between Game Mode and the desktop with HDR on shows several black screens, and can fail | Turn HDR off before you switch |
 

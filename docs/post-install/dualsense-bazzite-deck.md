@@ -53,3 +53,13 @@ PS5 Pro only, from v3.0: a boot-time service ([`ps5-bt-pro-addr`](https://github
 - With the address off and a loader older than v2.9, a controller paired in the PS5 OS reaches Linux with a key Linux doesn't have and is refused in a loop, see [Controller refused in a loop](/troubleshooting/bluetooth#controller-refused-in-a-loop).
 
 How the address is set per chip, and the pitfalls found in testing, are on [Bluetooth](/troubleshooting/bluetooth#one-dualsense-for-the-ps5-and-linux).
+
+## The touchpad also clicks the mouse in games {#touchpad-mouse}
+
+In a game with its own DualSense support, a press of the touchpad can also arrive as a mouse click. From v3.6.2 you can switch that off:
+
+```bash
+sudo touch /etc/modprobe.d/ps5-mousedev.conf
+```
+
+Then restart. In Game Mode the touchpad is no longer a mouse by itself; a game that needs one can have it through Steam Input. In Desktop Mode it stays a mouse. To undo it, remove that file and restart.
